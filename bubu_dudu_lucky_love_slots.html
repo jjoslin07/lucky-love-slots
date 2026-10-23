@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bubu & Dudu Lucky Love Slots</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Quicksand for cozy kawaii rounded typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream-bg: #FFF9F5;
+      --pink-soft: #FFE4EC;
+      --pink-accent: #FF85A2;
+      --pink-deep: #E85D82;
+      --mocha-dark: #5C3A21;
+      --mocha-mid: #8B5A36;
+      --caramel-light: #F5DEC9;
+      --gold-warm: #FFD166;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--cream-bg);
+      background-image:
+        radial-gradient(#FFC8D8 1.5px, transparent 1.5px),
+        radial-gradient(#FFE3EC 1.5px, #FFF9F5 1.5px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+      color: var(--mocha-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Kawaii 3D tactile cabinet & button styling */
+    .cabinet-shell {
+      background: linear-gradient(180deg, #FFF2F6 0%, #FFE4EC 100%);
+      border: 4px solid var(--mocha-dark);
+      box-shadow:
+        0 12px 0 var(--mocha-dark),
+        0 20px 35px rgba(92, 58, 33, 0.22),
+        inset 0 4px 0 #FFFFFF;
+    }
+
+    .reel-window {
+      background: #FFFDFB;
+      border: 4px solid var(--mocha-dark);
+      box-shadow:
+        inset 0 6px 14px rgba(92, 58, 33, 0.14),
+        0 4px 0 #FFFFFF;
+    }
+
+    /* Individual Reel viewport */
+    .reel-column {
+      position: relative;
+      height: 300px; /* 3 rows x 100px */
+      overflow: hidden;
+      background: linear-gradient(
+        180deg,
+        rgba(245, 222, 201, 0.35) 0%,
+        rgba(255, 253, 251, 0) 15%,
+        rgba(255, 253, 251, 0) 85%,
+        rgba(245, 222, 201, 0.35) 100%
+      );
+    }
+
+    @media (max-width: 640px) {
+      .reel-column {
+        height: 246px; /* 3 rows x 82px on compact mobile */
+      }
+    }
+
+    .reel-strip {
+      will-change: transform;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .symbol-cell {
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      position: relative;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @media (max-width: 640px) {
+      .symbol-cell {
+        height: 82px;
+        padding: 5px;
+      }
+    }
+
+    .symbol-card {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 2.5px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    /* Winning cell highlight */
+    .symbol-card.winning-cell {
+      background: radial-gradient(circle, #FFF9DB 0%, #FFE08A 100%);
+      border-color: var(--mocha-dark);
+      box-shadow: 0 4px 0 var(--mocha-dark), 0 0 18px rgba(255, 180, 50, 0.75);
+      animation: winPulse 0.75s ease-in-out infinite alternate;
+      z-index: 5;
+    }
+
+    @keyframes winPulse {
+      0% { transform: scale(0.96) rotate(-2deg); }
+      100% { transform: scale(1.06) rotate(2deg); }
+    }
+
+    /* Kawaii Buttons */
+    .btn-kawaii {
+      border: 3px solid var(--mocha-dark);
+      box-shadow: 0 5px 0 var(--mocha-dark);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+      position: relative;
+      top: 0;
+    }
+
+    .btn-kawaii:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 var(--mocha-dark);
+    }
+
+    .btn-kawaii:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--mocha-dark);
+    }
+
+    .btn-kawaii:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-spin {
+      background: linear-gradient(180deg, #FF9BB5 0%, #FF6B93 100%);
+      color: #FFFFFF;
+      text-shadow: 0 2px 0 var(--mocha-dark);
+    }
+
+    .btn-spin:hover:not(:disabled) {
+      background: linear-gradient(180deg, #FFA9C0 0%, #FF789D 100%);
+    }
+
+    /* Mascot Stage Animations */
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes cheerBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-9px) scale(1.04, 0.96); }
+    }
+
+    @keyframes celebrateWiggle {
+      0%, 100% { transform: rotate(-4deg) translateY(-4px) scale(1.05); }
+      50% { transform: rotate(4deg) translateY(-10px) scale(1.08); }
+    }
+
+    @keyframes poutSway {
+      0%, 100% { transform: translateY(2px) rotate(-1.5deg); }
+      50% { transform: translateY(4px) rotate(1.5deg); }
+    }
+
+    .mascot-idle {
+      animation: floatBob 2.8s ease-in-out infinite;
+    }
+
+    .mascot-spinning {
+      animation: cheerBounce 0.38s ease-in-out infinite;
+    }
+
+    .mascot-win {
+      animation: celebrateWiggle 0.55s ease-in-out infinite;
+    }
+
+    .mascot-miss {
+      animation: poutSway 2.2s ease-in-out infinite;
+    }
+
+    /* Floating hearts particle animation */
+    @keyframes floatUpHeart {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(0.5) rotate(0deg);
+      }
+      50% {
+        opacity: 1;
+        transform: translateY(-65px) scale(1.15) rotate(12deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-135px) scale(0.85) rotate(-12deg);
+      }
+    }
+
+    .floating-particle {
+      position: absolute;
+      pointer-events: none;
+      animation: floatUpHeart 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      z-index: 40;
+    }
+
+    /* Payline SVG beam animation */
+    .payline-path {
+      stroke-dasharray: 14 8;
+      animation: dashFlow 0.7s linear infinite;
+    }
+
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -22;
+      }
+    }
+
+    /* Custom Scrollbar for Modal */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFE4EC;
+      border-radius: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FF85A2;
+      border-radius: 8px;
+      border: 2px solid #5C3A21;
+    }
+  </style>
+</head>
+<body class="py-4 px-2 sm:px-4 flex flex-col items-center justify-center min-h-screen">
+
+  <!-- Floating Particles Container -->
+  <div id="particleLayer" class="fixed inset-0 pointer-events-none overflow-hidden z-50"></div>
+
+  <!-- Main Slot Cabinet Container -->
+  <main class="w-full max-w-2xl mx-auto">
+
+    <!-- Top Marquee Banner -->
+    <header class="text-center mb-3 relative">
+      <div class="inline-flex items-center gap-2 bg-[#FFFDF9] border-4 border-[#5C3A21] rounded-full px-5 py-1.5 shadow-[0_5px_0_#5C3A21]">
+        <span class="text-xl sm:text-2xl">🐼</span>
+        <h1 class="text-xl sm:text-3xl font-bold tracking-wide text-[#5C3A21]">
+          Bubu <span class="text-[#FF6B93]">&amp;</span> Dudu
+          <span class="text-[#E85D82] block sm:inline text-base sm:text-2xl">Lucky Love Slots</span>
+        </h1>
+        <span class="text-xl sm:text-2xl">🐻</span>
+      </div>
+    </header>
+
+    <!-- Slot Machine Cabinet -->
+    <section class="cabinet-shell rounded-[32px] p-3 sm:p-5 relative">
+
+      <!-- Top Utility Bar: Paytable, Turbo, Sound, Free Treats -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <button id="btnPaytable" class="btn-kawaii bg-[#FFFDF9] hover:bg-[#FFF3E6] text-[#5C3A21] font-display text-xs sm:text-sm px-3 py-1.5 rounded-full flex items-center gap-1.5">
+            <span>📖</span>
+            <span>Paytable &amp; Rules</span>
+          </button>
+          <button id="btnFreeTreats" class="btn-kawaii bg-[#FFD166] hover:bg-[#FFDC85] text-[#5C3A21] font-display text-xs sm:text-sm px-3 py-1.5 rounded-full flex items-center gap-1">
+            <span>🧋</span>
+            <span>+ Free Treats</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btnTurbo" class="btn-kawaii bg-[#FFFDF9] text-[#5C3A21] font-display text-xs sm:text-sm px-3 py-1.5 rounded-full flex items-center gap-1" title="Toggle Fast Spin">
+            <span>⚡</span>
+            <span id="turboLabel">Normal</span>
+          </button>
+          <button id="btnSound" class="btn-kawaii bg-[#FFFDF9] text-[#5C3A21] font-display text-xs sm:text-sm px-3 py-1.5 rounded-full flex items-center gap-1" title="Toggle Sound FX">
+            <span id="soundIcon">🔊</span>
+            <span id="soundLabel" class="hidden sm:inline">SFX On</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Mascot Reaction Stage -->
+      <div id="mascotStage" class="relative bg-gradient-to-b from-[#FFFDF9] to-[#FFF0F5] border-4 border-[#5C3A21] rounded-2xl p-2 sm:p-3 mb-3 shadow-inner overflow-hidden cursor-pointer" title="Click Bubu & Dudu for a cute reaction!">
+        <!-- Decorative background clouds & hearts -->
+        <div class="absolute top-2 left-3 text-pink-300 text-lg opacity-70 select-none">☁️ 💕</div>
+        <div class="absolute top-2 right-3 text-pink-300 text-lg opacity-70 select-none">✨ ☁️</div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-5 relative z-10">
+          <!-- Dynamic Mascot SVG Container -->
+          <div id="mascotArtwork" class="w-44 h-24 sm:w-52 sm:h-28 flex items-center justify-center mascot-idle">
+            <!-- Populated dynamically by MascotRenderer -->
+          </div>
+
+          <!-- Speech Bubble & Status Readout -->
+          <div class="flex flex-col items-center sm:items-start text-center sm:text-left max-w-xs">
+            <div id="mascotBadge" class="inline-block bg-[#FF85A2] text-white font-display text-xs uppercase tracking-wider px-2.5 py-0.5 rounded-full border-2 border-[#5C3A21] mb-1">
+              Cozy Time 💕
+            </div>
+            <div class="bg-white border-3 border-[#5C3A21] rounded-2xl px-3.5 py-2 shadow-[0_3px_0_#5C3A21] relative">
+              <p id="mascotSpeech" class="font-bold text-xs sm:text-sm text-[#5C3A21] leading-snug">
+                Tap SPIN or press Spacebar for sweet treats with Bubu &amp; Dudu!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reel Grid + Payline Indicators -->
+      <div class="relative flex items-center gap-1.5 sm:gap-2.5 mb-3">
+
+        <!-- Left Payline Badges (Hover/Tap to preview lines) -->
+        <div class="flex flex-col justify-between h-[246px] sm:h-[300px] py-3 z-20">
+          <button data-line="4" class="payline-badge w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#A78BFA] text-white font-display text-xs border-2 border-[#5C3A21] shadow-[0_2px_0_#5C3A21] hover:scale-110 transition" title="Payline 4: Top-Left to Bottom-Right Diagonal">4</button>
+          <button data-line="2" class="payline-badge w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#60A5FA] text-white font-display text-xs border-2 border-[#5C3A21] shadow-[0_2px_0_#5C3A21] hover:scale-110 transition" title="Payline 2: Top Row">2</button>
+          <button data-line="1" class="payline-badge w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#FF6B93] text-white font-display text-xs border-2 border-[#5C3A21] shadow-[0_2px_0_#5C3A21] hover:scale-110 transition" title="Payline 1: Middle Row">1</button>
+          <button data-line="3" class="payline-badge w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#34D399] text-white font-display text-xs border-2 border-[#5C3A21] shadow-[0_2px_0_#5C3A21] hover:scale-110 transition" title="Payline 3: Bottom Row">3</button>
+          <button data-line="5" class="payline-badge w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#FBBF24] text-[#5C3A21] font-display text-xs border-2 border-[#5C3A21] shadow-[0_2px_0_#5C3A21] hover:scale-110 transition" title="Payline 5: Bottom-Left to Top-Right Diagonal">5</button>
+        </div>
+
+        <!-- 3x3 Slot Window -->
+        <div class="reel-window flex-1 rounded-2xl overflow-hidden relative">
+          <div class="grid grid-cols-3 divide-x-4 divide-[#5C3A21]">
+            <!-- Reel 0 -->
+            <div class="reel-column" id="reelCol0">
+              <div class="reel-strip" id="reelStrip0"></div>
+            </div>
+            <!-- Reel 1 -->
+            <div class="reel-column" id="reelCol1">
+              <div class="reel-strip" id="reelStrip1"></div>
+            </div>
+            <!-- Reel 2 -->
+            <div class="reel-column" id="reelCol2">
+              <div class="reel-strip" id="reelStrip2"></div>
+            </div>
+          </div>
+
+          <!-- Horizontal subtle row dividers -->
+          <div class="pointer-events-none absolute inset-0 flex flex-col justify-evenly">
+            <div class="border-b-2 border-dashed border-[#5C3A21]/15 w-full"></div>
+            <div class="border-b-2 border-dashed border-[#5C3A21]/15 w-full"></div>
+          </div>
+
+          <!-- SVG Payline Overlay -->
+          <svg id="paylineOverlay" viewBox="0 0 300 300" preserveAspectRatio="none" class="pointer-events-none absolute inset-0 w-full h-full z-20">
+            <!-- Dynamically drawn winning or preview paylines -->
+          </svg>
+        </div>
+
+        <!-- Right Payline Badges -->
+        <div class="flex flex-col justify-between h-[246px] sm:h-[300px] py-3 z-20">
+          <button data-line="5" class="payline-badge w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#FBBF24] text-[#5C3A21] font-display text-xs border-2 border-[#5C3A21] shadow-[0_2px_0_#5C3A21] hover:scale-110 transition" title="Payline 5: Bottom-Left to Top-Right Diagonal">5</button>
+          <button data-line="2" class="payline-badge w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#60A5FA] text-white font-display text-xs border-2 border-[#5C3A21] shadow-[0_2px_0_#5C3A21] hover:scale-110 transition" title="Payline 2: Top Row">2</button>
+          <button data-line="1" class="payline-badge w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#FF6B93] text-white font-display text-xs border-2 border-[#5C3A21] shadow-[0_2px_0_#5C3A21] hover:scale-110 transition" title="Payline 1: Middle Row">1</button>
+          <button data-line="3" class="payline-badge w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#34D399] text-white font-display text-xs border-2 border-[#5C3A21] shadow-[0_2px_0_#5C3A21] hover:scale-110 transition" title="Payline 3: Bottom Row">3</button>
+          <button data-line="4" class="payline-badge w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#A78BFA] text-white font-display text-xs border-2 border-[#5C3A21] shadow-[0_2px_0_#5C3A21] hover:scale-110 transition" title="Payline 4: Top-Left to Bottom-Right Diagonal">4</button>
+        </div>
+      </div>
+
+      <!-- Win Breakdown Ticker Bar -->
+      <div id="winTicker" class="bg-[#FFFDF9] border-3 border-[#5C3A21] rounded-xl px-3 py-1.5 mb-3 min-h-[38px] flex items-center justify-center text-center shadow-inner">
+        <span id="winTickerText" class="font-display text-xs sm:text-sm text-[#8B5A36]">
+          ✨ 5 Active Paylines • Hover numbers 1–5 to preview lines! ✨
+        </span>
+      </div>
+
+      <!-- Economy Stats Row: Love Coins, Bet Amount, Last Win -->
+      <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-4">
+        <!-- Balance -->
+        <div class="bg-[#FFFDF9] border-3 border-[#5C3A21] rounded-2xl p-2 sm:p-2.5 text-center shadow-[0_4px_0_#5C3A21]">
+          <div class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#8B5A36] flex items-center justify-center gap-1">
+            <span>🪙</span> Love Coins
+          </div>
+          <div id="balanceDisplay" class="font-display text-lg sm:text-2xl text-[#5C3A21] mt-0.5">500</div>
+        </div>
+
+        <!-- Bet Selector -->
+        <div class="bg-[#FFFDF9] border-3 border-[#5C3A21] rounded-2xl p-2 sm:p-2.5 text-center shadow-[0_4px_0_#5C3A21] flex flex-col justify-between">
+          <div class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#8B5A36]">
+            Total Bet (5 Lines)
+          </div>
+          <div class="flex items-center justify-center gap-1.5 sm:gap-2 mt-0.5">
+            <button id="btnBetDown" class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#FFE4EC] hover:bg-[#FFC8D8] border-2 border-[#5C3A21] font-display text-sm leading-none flex items-center justify-center active:translate-y-0.5" title="Decrease Bet">-</button>
+            <span id="betDisplay" class="font-display text-lg sm:text-2xl text-[#E85D82] min-w-[36px]">10</span>
+            <button id="btnBetUp" class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#FFE4EC] hover:bg-[#FFC8D8] border-2 border-[#5C3A21] font-display text-sm leading-none flex items-center justify-center active:translate-y-0.5" title="Increase Bet">+</button>
+          </div>
+        </div>
+
+        <!-- Last Win -->
+        <div class="bg-[#FFFDF9] border-3 border-[#5C3A21] rounded-2xl p-2 sm:p-2.5 text-center shadow-[0_4px_0_#5C3A21]">
+          <div class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[#8B5A36] flex items-center justify-center gap-1">
+            <span>💖</span> Last Win
+          </div>
+          <div id="lastWinDisplay" class="font-display text-lg sm:text-2xl text-[#10B981] mt-0.5">0</div>
+        </div>
+      </div>
+
+      <!-- Quick Bet Pills + Primary Action Controls -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+        <!-- Quick Bet Selector Pills -->
+        <div class="flex items-center justify-center gap-1.5 bg-[#FFFDF9]/80 border-2 border-[#5C3A21] rounded-2xl p-1.5">
+          <span class="text-xs font-bold text-[#8B5A36] px-1.5 hidden md:inline">Bet:</span>
+          <button data-bet="10" class="bet-pill px-2.5 py-1 rounded-xl font-display text-xs sm:text-sm border-2 border-[#5C3A21] bg-[#FF85A2] text-white transition">10</button>
+          <button data-bet="25" class="bet-pill px-2.5 py-1 rounded-xl font-display text-xs sm:text-sm border-2 border-transparent hover:border-[#5C3A21] text-[#5C3A21] transition">25</button>
+          <button data-bet="50" class="bet-pill px-2.5 py-1 rounded-xl font-display text-xs sm:text-sm border-2 border-transparent hover:border-[#5C3A21] text-[#5C3A21] transition">50</button>
+          <button data-bet="100" class="bet-pill px-2.5 py-1 rounded-xl font-display text-xs sm:text-sm border-2 border-transparent hover:border-[#5C3A21] text-[#5C3A21] transition">100</button>
+        </div>
+
+        <!-- Spin & Auto Spin Buttons -->
+        <div class="flex items-center gap-2.5 flex-1 sm:justify-end">
+          <button id="btnAutoSpin" class="btn-kawaii bg-[#FFFDF9] hover:bg-[#FFF0F5] text-[#5C3A21] font-display text-sm sm:text-base px-4 py-3 rounded-2xl flex items-center justify-center gap-1.5">
+            <span id="autoSpinIcon">🔄</span>
+            <span id="autoSpinText">AUTO</span>
+          </button>
+
+          <button id="btnSpin" class="btn-kawaii btn-spin flex-1 sm:flex-initial sm:min-w-[175px] font-display text-xl sm:text-2xl py-3 px-7 rounded-2xl flex items-center justify-center gap-2 tracking-wide">
+            <span>🐾</span>
+            <span id="spinBtnText">SPIN!</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Footer Hint -->
+    <footer class="text-center mt-3 text-xs font-bold text-[#8B5A36]">
+      Pro Tip: Press <kbd class="px-2 py-0.5 bg-white border-2 border-[#5C3A21] rounded-md text-[#5C3A21]">Spacebar</kbd> to spin • Click Bubu &amp; Dudu on stage to pet them!
+    </footer>
+  </main>
+
+  <!-- Paytable & Rules Modal -->
+  <div id="paytableModal" class="fixed inset-0 bg-[#5C3A21]/60 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-4">
+    <div class="cabinet-shell bg-[#FFFDF9] rounded-[28px] max-w-xl w-full max-h-[88vh] flex flex-col overflow-hidden animate-[scaleIn_0.2s_ease-out]">
+      <!-- Modal Header -->
+      <div class="bg-[#FFE4EC] border-b-4 border-[#5C3A21] px-5 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🐼💖🐻</span>
+          <h2 class="font-display text-xl sm:text-2xl text-[#5C3A21]">Paytable &amp; Game Rules</h2>
+        </div>
+        <button id="btnCloseModal" class="btn-kawaii bg-[#FF85A2] text-white font-display w-9 h-9 rounded-full flex items-center justify-center text-lg">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 text-sm text-[#5C3A21]">
+        <div class="bg-[#FFF5F8] border-2 border-[#5C3A21] rounded-2xl p-3">
+          <h3 class="font-display text-base text-[#E85D82] mb-1">🌟 How to Win</h3>
+          <p class="leading-relaxed">
+            Match <strong>3 identical symbols</strong> along any of the <strong>5 active paylines</strong> (Top, Middle, Bottom, or either Diagonal) to win! All payouts multiply your <strong>Total Bet</strong>.
+          </p>
+          <p class="leading-relaxed mt-1.5">
+            💞 <strong>Bubu &amp; Dudu Hug (WILD):</strong> Substitutes for ANY symbol to complete winning lines! Plus, landing any combination of 3 <strong>Bubu</strong> &amp; <strong>Dudu</strong> faces on a payline awards a sweet <strong>Couple Harmony 3x Bonus</strong>!
+          </p>
+        </div>
+
+        <!-- Symbol Payout List (Populated dynamically from GAME_CONFIG) -->
+        <div>
+          <h3 class="font-display text-base text-[#5C3A21] mb-2">🍰 Symbol Payout Multipliers (3-of-a-Kind)</h3>
+          <div id="paytableGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- 5 Paylines Diagram -->
+        <div class="bg-[#FFF9EB] border-2 border-[#5C3A21] rounded-2xl p-3">
+          <h3 class="font-display text-base text-[#8B5A36] mb-2">🎯 5 Active Paylines</h3>
+          <div class="grid grid-cols-5 gap-2 text-center text-xs font-bold">
+            <div class="bg-white border-2 border-[#5C3A21] rounded-xl p-2">
+              <div class="text-[#FF6B93] font-display mb-1">Line 1</div>
+              <div class="grid grid-cols-3 gap-0.5 w-12 mx-auto">
+                <span class="h-2.5 bg-gray-200 rounded-xs"></span><span class="h-2.5 bg-gray-200 rounded-xs"></span><span class="h-2.5 bg-gray-200 rounded-xs"></span>
+                <span class="h-2.5 bg-[#FF6B93] rounded-xs"></span><span class="h-2.5 bg-[#FF6B93] rounded-xs"></span><span class="h-2.5 bg-[#FF6B93] rounded-xs"></span>
+                <span class="h-2.5 bg-gray-200 rounded-xs"></span><span class="h-2.5 bg-gray-200 rounded-xs"></span><span class="h-2.5 bg-gray-200 rounded-xs"></span>
+              </div>
+              <div class="mt-1 text-[10px]">Middle</div>
+            </div>
+            <div class="bg-white border-2 border-[#5C3A21] rounded-xl p-2">
+              <div class="text-[#60A5FA] font-display mb-1">Line 2</div>
+              <div class="grid grid-cols-3 gap-0.5 w-12 mx-auto">
+                <span class="h-2.5 bg-[#60A5FA] rounded-xs"></span><span class="h-2.5 bg-[#60A5FA] rounded-xs"></span><span class="h-2.5 bg-[#60A5FA] rounded-xs"></span>
+                <span class="h-2.5 bg-gray-200 rounded-xs"></span><span class="h-2.5 bg-gray-200 rounded-xs"></span><span class="h-2.5 bg-gray-200 rounded-xs"></span>
+                <span class="h-2.5 bg-gray-200 rounded-xs"></span><span class="h-2.5 bg-gray-200 rounded-xs"></span><span class="h-2.5 bg-gray-200 rounded-xs"></span>
+              </div>
+              <div class="mt-1 text-[10px]">Top</div>
+            </div>
+            <div class="bg-white border-2 border-[#5C3A21] rounded-xl p-2">
+              <div class="text-[#34D399] font-display mb-1">Line 3</div>
+              <div class="grid grid-cols-3 gap-0.5 w-12 mx-auto">
+                <span class="h-2.5 bg-gray-200 rounded-xs"></span><span class="h-2.5 bg-gray-200 rounded-xs"></span><span class="h-2.5 bg-gray-200 rounded-xs"></span>
+                <span class="h-2.5 bg-gray-200 rounded-xs"></span><span class="h-2.5 bg-gray-200 rounded-xs"></span><span class="h-2.5 bg-gray-200 rounded-xs"></span>
+                <span class="h-2.5 bg-[#34D399] rounded-xs"></span><span class="h-2.5 bg-[#34D399] rounded-xs"></span><span class="h-2.5 bg-[#34D399] rounded-xs"></span>
+              </div>
+              <div class="mt-1 text-[10px]">Bottom</div>
+            </div>
+            <div class="bg-white border-2 border-[#5C3A21] rounded-xl p-2">
+              <div class="text-[#A78BFA] font-display mb-1">Line 4</div>
+              <div class="grid grid-cols-3 gap-0.5 w-12 mx-auto">
+                <span class="h-2.5 bg-[#A78BFA] rounded-xs"></span><span class="h-2.5 bg-gray-200 rounded-xs"></span><span class="h-2.5 bg-gray-200 rounded-xs"></span>
+                <span class="h-2.5 bg-gray-200 rounded-xs"></span><span class="h-2.5 bg-[#A78BFA] rounded-xs"></span><span class="h-2.5 bg-gray-200 rounded-xs"></span>
+                <span class="h-2.5 bg-gray-200 rounded-xs"></span><span class="h-2.5 bg-gray-200 rounded-xs"></span><span class="h-2.5 bg-[#A78BFA] rounded-xs"></span>
+              </div>
+              <div class="mt-1 text-[10px]">Diag ↘</div>
+            </div>
+            <div class="bg-white border-2 border-[#5C3A21] rounded-xl p-2">
+              <div class="text-[#F59E0B] font-display mb-1">Line 5</div>
+              <div class="grid grid-cols-3 gap-0.5 w-12 mx-auto">
+                <span class="h-2.5 bg-gray-200 rounded-xs"></span><span class="h-2.5 bg-gray-200 rounded-xs"></span><span class="h-2.5 bg-[#FBBF24] rounded-xs"></span>
+                <span class="h-2.5 bg-gray-200 rounded-xs"></span><span class="h-2.5 bg-[#FBBF24] rounded-xs"></span><span class="h-2.5 bg-gray-200 rounded-xs"></span>
+                <span class="h-2.5 bg-[#FBBF24] rounded-xs"></span><span class="h-2.5 bg-gray-200 rounded-xs"></span><span class="h-2.5 bg-gray-200 rounded-xs"></span>
+              </div>
+              <div class="mt-1 text-[10px]">Diag ↗</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /********************************************************************
+     * 1. SVG ARTWORK REGISTRY (Expressive Custom Vector Illustrations)
+     ********************************************************************/
+    const SVG_ART = {
+      // 1. Bubu & Dudu Hug (Jackpot / Wild Symbol)
+      hug: `
+        <svg viewBox="0 0 100 100" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-xs">
+          <!-- Warm glowing heart backdrop -->
+          <path d="M50 88 C20 68 8 44 18 27 C26 14 42 16 50 28 C58 16 74 14 82 27 C92 44 80 68 50 88 Z" fill="#FF6B93" stroke="#5C3A21" stroke-width="3.5"/>
+          <!-- Dudu (Left - Warm Brown Bear) -->
+          <g transform="translate(-8, 6)">
+            <circle cx="30" cy="36" r="7" fill="#B87A4B" stroke="#5C3A21" stroke-width="3"/>
+            <circle cx="52" cy="34" r="7" fill="#B87A4B" stroke="#5C3A21" stroke-width="3"/>
+            <ellipse cx="42" cy="52" rx="20" ry="18" fill="#C68B59" stroke="#5C3A21" stroke-width="3.2"/>
+            <ellipse cx="44" cy="55" rx="8" ry="6.5" fill="#FFF3E0"/>
+            <!-- Happy closed eyes -->
+            <path d="M34 48 Q37 44 40 48" fill="none" stroke="#5C3A21" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M47 47 Q50 43 53 47" fill="none" stroke="#5C3A21" stroke-width="2.6" stroke-linecap="round"/>
+            <!-- Nose & smile -->
+            <ellipse cx="44" cy="53" rx="2.5" ry="1.8" fill="#5C3A21"/>
+            <path d="M41 56 Q44 59 47 56" fill="none" stroke="#5C3A21" stroke-width="2.2" stroke-linecap="round"/>
+            <ellipse cx="32" cy="53" rx="4" ry="2.5" fill="#FF85A2" opacity="0.75"/>
+          </g>
+          <!-- Bubu (Right - Cute White Panda Bear) -->
+          <g transform="translate(8, 6)">
+            <circle cx="48" cy="34" r="7" fill="#3B2818" stroke="#5C3A21" stroke-width="3"/>
+            <circle cx="70" cy="36" r="7" fill="#3B2818" stroke="#5C3A21" stroke-width="3"/>
+            <ellipse cx="58" cy="52" rx="20" ry="18" fill="#FFFFFF" stroke="#5C3A21" stroke-width="3.2"/>
+            <!-- Happy closed eyes -->
+            <path d="M48 47 Q51 43 54 47" fill="none" stroke="#5C3A21" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M61 48 Q64 44 67 48" fill="none" stroke="#5C3A21" stroke-width="2.6" stroke-linecap="round"/>
+            <!-- Nose & smile -->
+            <ellipse cx="56" cy="53" rx="2.5" ry="1.8" fill="#5C3A21"/>
+            <path d="M53 56 Q56 59 59 56" fill="none" stroke="#5C3A21" stroke-width="2.2" stroke-linecap="round"/>
+            <ellipse cx="68" cy="53" rx="4.2" ry="2.6" fill="#FF85A2" opacity="0.8"/>
+          </g>
+          <!-- Hug Paws overlapping in center -->
+          <ellipse cx="46" cy="68" rx="6" ry="4.5" fill="#C68B59" stroke="#5C3A21" stroke-width="2.6"/>
+          <ellipse cx="55" cy="68" rx="6" ry="4.5" fill="#FFFFFF" stroke="#5C3A21" stroke-width="2.6"/>
+          <!-- WILD Ribbon Badge -->
+          <rect x="20" y="76" width="60" height="17" rx="8.5" fill="#FFD166" stroke="#5C3A21" stroke-width="3"/>
+          <text x="50" y="88" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="11.5" fill="#5C3A21">WILD HUG</text>
+        </svg>
+      `,
+
+      // 2. Bubu (Chubby White Panda Bear Face)
+      bubu: `
+        <svg viewBox="0 0 100 100" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-xs">
+          <circle cx="50" cy="52" r="40" fill="#FFE4EC" stroke="#FFB6C9" stroke-width="2"/>
+          <!-- Panda Ears -->
+          <circle cx="24" cy="27" r="10.5" fill="#3B2818" stroke="#5C3A21" stroke-width="3.2"/>
+          <circle cx="76" cy="27" r="10.5" fill="#3B2818" stroke="#5C3A21" stroke-width="3.2"/>
+          <!-- Chubby White Head -->
+          <ellipse cx="50" cy="54" rx="34" ry="29" fill="#FFFFFF" stroke="#5C3A21" stroke-width="3.5"/>
+          <!-- Cute Pink Bow on Ear -->
+          <path d="M64 22 L74 17 L72 27 Z" fill="#FF6B93" stroke="#5C3A21" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M84 22 L74 17 L76 27 Z" fill="#FF6B93" stroke="#5C3A21" stroke-width="2.2" stroke-linejoin="round"/>
+          <circle cx="74" cy="22" r="3" fill="#FFD166" stroke="#5C3A21" stroke-width="2"/>
+          <!-- Expressive Eyes -->
+          <circle cx="36" cy="50" r="4.5" fill="#3B2818"/>
+          <circle cx="34.5" cy="48.5" r="1.6" fill="#FFFFFF"/>
+          <circle cx="64" cy="50" r="4.5" fill="#3B2818"/>
+          <circle cx="62.5" cy="48.5" r="1.6" fill="#FFFFFF"/>
+          <!-- Pink Rosy Cheeks -->
+          <ellipse cx="26" cy="57" rx="6.5" ry="4" fill="#FF85A2" opacity="0.75"/>
+          <ellipse cx="74" cy="57" rx="6.5" ry="4" fill="#FF85A2" opacity="0.75"/>
+          <!-- Cute Button Nose & Cat-like Smile -->
+          <ellipse cx="50" cy="55" rx="3.5" ry="2.5" fill="#5C3A21"/>
+          <path d="M44 60 Q47 64 50 59 Q53 64 56 60" fill="none" stroke="#5C3A21" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      `,
+
+      // 3. Dudu (Chubby Warm Brown Bear Face)
+      dudu: `
+        <svg viewBox="0 0 100 100" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-xs">
+          <circle cx="50" cy="52" r="40" fill="#FFF3E0" stroke="#F3D0A4" stroke-width="2"/>
+          <!-- Brown Bear Ears -->
+          <circle cx="24" cy="27" r="10.5" fill="#B87A4B" stroke="#5C3A21" stroke-width="3.2"/>
+          <circle cx="24" cy="27" r="5" fill="#E6B88A"/>
+          <circle cx="76" cy="27" r="10.5" fill="#B87A4B" stroke="#5C3A21" stroke-width="3.2"/>
+          <circle cx="76" cy="27" r="5" fill="#E6B88A"/>
+          <!-- Chubby Warm Brown Head -->
+          <ellipse cx="50" cy="54" rx="34" ry="29" fill="#C68B59" stroke="#5C3A21" stroke-width="3.5"/>
+          <!-- Cream Snout -->
+          <ellipse cx="50" cy="59" rx="13" ry="10" fill="#FFF5E6" stroke="#5C3A21" stroke-width="2.5"/>
+          <!-- Expressive Eyes -->
+          <circle cx="36" cy="49" r="4.5" fill="#3B2818"/>
+          <circle cx="34.5" cy="47.5" r="1.6" fill="#FFFFFF"/>
+          <circle cx="64" cy="49" r="4.5" fill="#3B2818"/>
+          <circle cx="62.5" cy="47.5" r="1.6" fill="#FFFFFF"/>
+          <!-- Pink Rosy Cheeks -->
+          <ellipse cx="26" cy="57" rx="6.5" ry="4" fill="#FF85A2" opacity="0.75"/>
+          <ellipse cx="74" cy="57" rx="6.5" ry="4" fill="#FF85A2" opacity="0.75"/>
+          <!-- Cute Nose & Cozy Smile -->
+          <ellipse cx="50" cy="55" rx="4" ry="2.8" fill="#5C3A21"/>
+          <path d="M45 61 Q50 65 55 61" fill="none" stroke="#5C3A21" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      `,
+
+      // 4. Boba Milk Tea
+      boba: `
+        <svg viewBox="0 0 100 100" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-xs">
+          <!-- Chunky Straw -->
+          <rect x="44" y="10" width="12" height="28" rx="4" fill="#FF85A2" stroke="#5C3A21" stroke-width="3" transform="rotate(8 50 20)"/>
+          <!-- Dome Lid -->
+          <path d="M26 36 C26 20 74 20 74 36 Z" fill="#FFFDF9" stroke="#5C3A21" stroke-width="3.2"/>
+          <!-- Cup Rim -->
+          <rect x="22" y="34" width="56" height="7" rx="3.5" fill="#FFE4EC" stroke="#5C3A21" stroke-width="3"/>
+          <!-- Cup Body -->
+          <polygon points="26,41 74,41 67,86 33,86" fill="#F5D0A9" stroke="#5C3A21" stroke-width="3.2" stroke-linejoin="round"/>
+          <!-- Milk Wave Top -->
+          <path d="M27 49 Q38 54 50 49 T73 49 L74 41 L26 41 Z" fill="#FFF8EE"/>
+          <!-- Cute Kawaii Face on Cup -->
+          <circle cx="41" cy="60" r="3" fill="#5C3A21"/>
+          <circle cx="59" cy="60" r="3" fill="#5C3A21"/>
+          <path d="M47 62 Q50 65 53 62" fill="none" stroke="#5C3A21" stroke-width="2.4" stroke-linecap="round"/>
+          <ellipse cx="35" cy="62" rx="3.5" ry="2" fill="#FF85A2"/>
+          <ellipse cx="65" cy="62" rx="3.5" ry="2" fill="#FF85A2"/>
+          <!-- Tapioca Pearls -->
+          <circle cx="39" cy="77" r="4" fill="#5C3A21"/>
+          <circle cx="48" cy="79" r="4" fill="#5C3A21"/>
+          <circle cx="57" cy="77" r="4" fill="#5C3A21"/>
+          <circle cx="44" cy="72" r="3.5" fill="#5C3A21"/>
+          <circle cx="54" cy="72" r="3.5" fill="#5C3A21"/>
+        </svg>
+      `,
+
+      // 5. Sweet Kawaii Peach
+      peach: `
+        <svg viewBox="0 0 100 100" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-xs">
+          <!-- Green Leaves -->
+          <path d="M50 24 C36 12 22 20 34 32 C40 36 46 30 50 24 Z" fill="#6EE7B7" stroke="#5C3A21" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M50 24 C64 12 78 20 66 32 C60 36 54 30 50 24 Z" fill="#34D399" stroke="#5C3A21" stroke-width="3" stroke-linejoin="round"/>
+          <!-- Plump Peach Body -->
+          <path d="M50 28 C28 18 14 42 20 64 C26 82 44 86 50 88 C56 86 74 82 80 64 C86 42 72 18 50 28 Z" fill="#FF9EBB" stroke="#5C3A21" stroke-width="3.5" stroke-linejoin="round"/>
+          <!-- Peach Cleft Highlight -->
+          <path d="M50 28 C44 40 44 55 48 68" fill="none" stroke="#FF7096" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Cute Face -->
+          <circle cx="38" cy="56" r="3.2" fill="#5C3A21"/>
+          <circle cx="62" cy="56" r="3.2" fill="#5C3A21"/>
+          <path d="M46 59 Q50 63 54 59" fill="none" stroke="#5C3A21" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="31" cy="60" rx="4" ry="2.2" fill="#FF5C8A"/>
+          <ellipse cx="69" cy="60" rx="4" ry="2.2" fill="#FF5C8A"/>
+        </svg>
+      `,
+
+      // 6. Strawberry Shortcake
+      cake: `
+        <svg viewBox="0 0 100 100" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-xs">
+          <!-- Cake Sponge Base -->
+          <polygon points="18,48 82,48 82,82 18,82" fill="#FDE68A" stroke="#5C3A21" stroke-width="3.2" stroke-linejoin="round"/>
+          <!-- Strawberry Jam Middle Layer -->
+          <rect x="20" y="62" width="60" height="7" fill="#FF6B93"/>
+          <!-- Fluffy White Frosting Top -->
+          <path d="M16 48 L52 24 L84 48 Q76 56 68 48 Q60 56 50 48 Q40 56 32 48 Q24 56 16 48 Z" fill="#FFFFFF" stroke="#5C3A21" stroke-width="3.2" stroke-linejoin="round"/>
+          <!-- Whipped Cream Dollop & Strawberry on Top -->
+          <ellipse cx="52" cy="26" rx="9" ry="5" fill="#FFFFFF" stroke="#5C3A21" stroke-width="2.8"/>
+          <path d="M44 23 C44 10 60 10 60 23 C60 27 52 30 52 30 C52 30 44 27 44 23 Z" fill="#FF4D79" stroke="#5C3A21" stroke-width="2.8"/>
+          <!-- Cute Face on Sponge -->
+          <circle cx="40" cy="73" r="2.8" fill="#5C3A21"/>
+          <circle cx="60" cy="73" r="2.8" fill="#5C3A21"/>
+          <path d="M47 75 Q50 78 53 75" fill="none" stroke="#5C3A21" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      `,
+
+      // 7. Love Letter
+      letter: `
+        <svg viewBox="0 0 100 100" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-xs">
+          <!-- Envelope Body -->
+          <rect x="14" y="26" width="72" height="50" rx="8" fill="#FFFDF9" stroke="#5C3A21" stroke-width="3.5"/>
+          <!-- Bottom Envelope Fold Lines -->
+          <path d="M16 74 L44 50 M84 74 L56 50" stroke="#E5C1CD" stroke-width="3" stroke-linecap="round"/>
+          <!-- Top Flap -->
+          <path d="M15 28 L50 56 L85 28 Z" fill="#FFE4EC" stroke="#5C3A21" stroke-width="3.5" stroke-linejoin="round"/>
+          <!-- Heart Wax Seal -->
+          <path d="M50 64 C40 56 35 46 40 39 C44 34 48 36 50 40 C52 36 56 34 60 39 C65 46 60 56 50 64 Z" fill="#FF5C8A" stroke="#5C3A21" stroke-width="3"/>
+          <!-- Cute Sparkles -->
+          <circle cx="26" cy="38" r="2.5" fill="#FFD166"/>
+          <circle cx="74" cy="38" r="2.5" fill="#FFD166"/>
+        </svg>
+      `
+    };
+
+    /********************************************************************
+     * 2. MASCOT STAGE RENDERER (Dynamic Bubu & Dudu Poses)
+     ********************************************************************/
+    const MascotRenderer = {
+      getSVG(mood = 'idle') {
+        const isWin = mood === 'win' || mood === 'jackpot' || mood === 'refill';
+        const isSpin = mood === 'spinning';
+        const isMiss = mood === 'miss';
+
+        // Eyes based on mood
+        const duduEyes = isWin
+          ? `<path d="M42 46 Q46 41 50 46" fill="none" stroke="#5C3A21" stroke-width="2.8" stroke-linecap="round"/>
+             <path d="M58 46 Q62 41 66 46" fill="none" stroke="#5C3A21" stroke-width="2.8" stroke-linecap="round"/>`
+          : isMiss
+          ? `<path d="M42 47 L49 45 M59 45 L66 47" stroke="#5C3A21" stroke-width="2.6" stroke-linecap="round"/>
+             <circle cx="46" cy="48" r="2.5" fill="#5C3A21"/>
+             <circle cx="62" cy="48" r="2.5" fill="#5C3A21"/>
+             <path d="M40 52 Q39 57 42 57" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>`
+          : `<circle cx="45" cy="46" r="3.6" fill="#3B2818"/><circle cx="44" cy="44.8" r="1.3" fill="#FFF"/>
+             <circle cx="63" cy="46" r="3.6" fill="#3B2818"/><circle cx="62" cy="44.8" r="1.3" fill="#FFF"/>`;
+
+        const bubuEyes = isWin
+          ? `<path d="M114 46 Q118 41 122 46" fill="none" stroke="#5C3A21" stroke-width="2.8" stroke-linecap="round"/>
+             <path d="M130 46 Q134 41 138 46" fill="none" stroke="#5C3A21" stroke-width="2.8" stroke-linecap="round"/>`
+          : isMiss
+          ? `<path d="M114 46 L120 48 M132 48 L138 46" stroke="#5C3A21" stroke-width="2.6" stroke-linecap="round"/>
+             <circle cx="118" cy="49" r="2.5" fill="#5C3A21"/>
+             <circle cx="134" cy="49" r="2.5" fill="#5C3A21"/>`
+          : `<circle cx="117" cy="46" r="3.6" fill="#3B2818"/><circle cx="116" cy="44.8" r="1.3" fill="#FFF"/>
+             <circle cx="135" cy="46" r="3.6" fill="#3B2818"/><circle cx="134" cy="44.8" r="1.3" fill="#FFF"/>`;
+
+        const mouthDudu = isWin || isSpin
+          ? `<path d="M50 54 Q54 61 58 54 Z" fill="#FF6B93" stroke="#5C3A21" stroke-width="2"/>`
+          : isMiss
+          ? `<path d="M50 56 Q54 53 58 56" fill="none" stroke="#5C3A21" stroke-width="2.4" stroke-linecap="round"/>`
+          : `<path d="M50 54 Q54 58 58 54" fill="none" stroke="#5C3A21" stroke-width="2.4" stroke-linecap="round"/>`;
+
+        const mouthBubu = isWin || isSpin
+          ? `<path d="M122 54 Q126 61 130 54 Z" fill="#FF6B93" stroke="#5C3A21" stroke-width="2"/>`
+          : isMiss
+          ? `<path d="M122 56 Q126 53 130 56" fill="none" stroke="#5C3A21" stroke-width="2.4" stroke-linecap="round"/>`
+          : `<path d="M122 54 Q126 58 130 54" fill="none" stroke="#5C3A21" stroke-width="2.4" stroke-linecap="round"/>`;
+
+        const centerDecoration = isWin
+          ? `<path d="M90 30 C82 22 76 12 82 6 C86 2 90 5 90 9 C90 5 94 2 98 6 C104 12 98 22 90 30 Z" fill="#FF5C8A" stroke="#5C3A21" stroke-width="2.5"/>`
+          : isSpin
+          ? `<text x="90" y="24" text-anchor="middle" font-size="18">✨</text>`
+          : `<text x="90" y="25" text-anchor="middle" font-size="15">💕</text>`;
+
+        return `
+          <svg viewBox="0 0 180 95" class="w-full h-full overflow-visible">
+            <!-- Soft Ground Shadow -->
+            <ellipse cx="90" cy="86" rx="68" ry="6" fill="#5C3A21" opacity="0.12"/>
+
+            <!-- DUDU (Left - Warm Brown Bear) -->
+            <g transform="${isWin ? 'translate(8, 0)' : ''}">
+              <!-- Ears -->
+              <circle cx="35" cy="24" r="8" fill="#B87A4B" stroke="#5C3A21" stroke-width="2.8"/>
+              <circle cx="73" cy="24" r="8" fill="#B87A4B" stroke="#5C3A21" stroke-width="2.8"/>
+              <!-- Chubby Body -->
+              <ellipse cx="54" cy="72" rx="22" ry="16" fill="#C68B59" stroke="#5C3A21" stroke-width="2.8"/>
+              <ellipse cx="54" cy="73" rx="13" ry="10" fill="#FFF5E6"/>
+              <!-- Head -->
+              <ellipse cx="54" cy="46" rx="26" ry="22" fill="#C68B59" stroke="#5C3A21" stroke-width="3"/>
+              <!-- Cream Snout -->
+              <ellipse cx="54" cy="52" rx="10" ry="7.5" fill="#FFF5E6"/>
+              <ellipse cx="54" cy="49" rx="3" ry="2" fill="#5C3A21"/>
+              <!-- Cheeks -->
+              <ellipse cx="36" cy="51" rx="5" ry="3" fill="#FF85A2" opacity="0.8"/>
+              <ellipse cx="72" cy="51" rx="5" ry="3" fill="#FF85A2" opacity="0.8"/>
+              ${duduEyes}
+              ${mouthDudu}
+              <!-- Arms -->
+              <ellipse cx="${isSpin || isWin ? '28' : '32'}" cy="${isSpin || isWin ? '58' : '68'}" rx="7" ry="4.5" fill="#C68B59" stroke="#5C3A21" stroke-width="2.5" transform="rotate(${isSpin || isWin ? '-35 28 58' : '15 32 68'})"/>
+              <ellipse cx="74" cy="65" rx="7" ry="4.5" fill="#C68B59" stroke="#5C3A21" stroke-width="2.5" transform="rotate(-15 74 65)"/>
+            </g>
+
+            <!-- BUBU (Right - Cute White Panda) -->
+            <g transform="${isWin ? 'translate(-8, 0)' : ''}">
+              <!-- Ears -->
+              <circle cx="107" cy="24" r="8" fill="#3B2818" stroke="#5C3A21" stroke-width="2.8"/>
+              <circle cx="145" cy="24" r="8" fill="#3B2818" stroke="#5C3A21" stroke-width="2.8"/>
+              <!-- Chubby Body -->
+              <ellipse cx="126" cy="72" rx="22" ry="16" fill="#FFFFFF" stroke="#5C3A21" stroke-width="2.8"/>
+              <!-- Head -->
+              <ellipse cx="126" cy="46" rx="26" ry="22" fill="#FFFFFF" stroke="#5C3A21" stroke-width="3"/>
+              <!-- Cute Bow -->
+              <circle cx="143" cy="20" r="4" fill="#FF6B93" stroke="#5C3A21" stroke-width="2"/>
+              <!-- Nose -->
+              <ellipse cx="126" cy="49" rx="3" ry="2" fill="#5C3A21"/>
+              <!-- Cheeks -->
+              <ellipse cx="108" cy="51" rx="5" ry="3" fill="#FF85A2" opacity="0.85"/>
+              <ellipse cx="144" cy="51" rx="5" ry="3" fill="#FF85A2" opacity="0.85"/>
+              ${bubuEyes}
+              ${mouthBubu}
+              <!-- Arms -->
+              <ellipse cx="106" cy="65" rx="7" ry="4.5" fill="#FFFFFF" stroke="#5C3A21" stroke-width="2.5" transform="rotate(15 106 65)"/>
+              <ellipse cx="${isSpin || isWin ? '152' : '148'}" cy="${isSpin || isWin ? '58' : '68'}" rx="7" ry="4.5" fill="#FFFFFF" stroke="#5C3A21" stroke-width="2.5" transform="rotate(${isSpin || isWin ? '35 152 58' : '-15 148 68'})"/>
+            </g>
+
+            <!-- Center Floating Heart / Sparkle -->
+            ${centerDecoration}
+          </svg>
+        `;
+      }
+    };
+
+    /********************************************************************
+     * 3. GAME CONFIGURATION & WEIGHTED SYMBOL TABLE
+     ********************************************************************/
+    const GAME_CONFIG = {
+      startingBalance: 500,
+      freeTreatTopUp: 250,
+      betOptions: [10, 25, 50, 100],
+      defaultBetIndex: 0,
+
+      // 7 Kawaii Symbols with weights & 3-of-a-kind Total Bet Multipliers
+      symbols: [
+        {
+          id: 'hug',
+          name: 'Bubu & Dudu Hug',
+          tag: 'WILD / JACKPOT',
+          multiplier: 25,
+          weight: 6,
+          isWild: true,
+          bg: '#FFF0F5'
+        },
+        {
+          id: 'bubu',
+          name: 'Sweet Bubu',
+          tag: 'Panda Bear',
+          multiplier: 10,
+          weight: 13,
+          isWild: false,
+          bg: '#FFF5F8'
+        },
+        {
+          id: 'dudu',
+          name: 'Cozy Dudu',
+          tag: 'Brown Bear',
+          multiplier: 8,
+          weight: 14,
+          isWild: false,
+          bg: '#FFF8F0'
+        },
+        {
+          id: 'boba',
+          name: 'Boba Milk Tea',
+          tag: 'Favorite Drink',
+          multiplier: 5,
+          weight: 18,
+          isWild: false,
+          bg: '#FDF6EC'
+        },
+        {
+          id: 'peach',
+          name: 'Sweet Peach',
+          tag: 'Juicy Treat',
+          multiplier: 3,
+          weight: 21,
+          isWild: false,
+          bg: '#FFF0F3'
+        },
+        {
+          id: 'cake',
+          name: 'Strawberry Cake',
+          tag: 'Shortcake Slice',
+          multiplier: 2,
+          weight: 24,
+          isWild: false,
+          bg: '#FFFBEB'
+        },
+        {
+          id: 'letter',
+          name: 'Love Letter',
+          tag: 'Heart Note',
+          multiplier: 1.5,
+          weight: 26,
+          isWild: false,
+          bg: '#F8FAFC'
+        }
+      ],
+
+      // 5 Active Paylines across the 3x3 Grid: [reel0Row, reel1Row, reel2Row]
+      paylines: [
+        { id: 1, name: 'Middle Row', rows: [1, 1, 1], color: '#FF6B93', coords: [[0, 150], [300, 150]] },
+        { id: 2, name: 'Top Row',    rows: [0, 0, 0], color: '#60A5FA', coords: [[0, 50],  [300, 50]]  },
+        { id: 3, name: 'Bottom Row', rows: [2, 2, 2], color: '#34D399', coords: [[0, 250], [300, 250]] },
+        { id: 4, name: 'Diagonal ↘', rows: [0, 1, 2], color: '#A78BFA', coords: [[25, 35], [150, 150], [275, 265]] },
+        { id: 5, name: 'Diagonal ↗', rows: [2, 1, 0], color: '#FBBF24', coords: [[25, 265], [150, 150], [275, 35]] }
+      ]
+    };
+
+    /********************************************************************
+     * 4. WEB AUDIO SYNTHESIZER (Cute Chimes, Boops & Fanfares)
+     ********************************************************************/
+    class AudioSynthesizer {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            this.ctx = new AudioCtx();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playTone(freq, type = 'sine', duration = 0.12, delay = 0, gainVal = 0.12) {
+        if (this.muted) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+
+          const startTime = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, startTime);
+
+          gain.gain.setValueAtTime(0.001, startTime);
+          gain.gain.linearRampToValueAtTime(gainVal, startTime + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start(startTime);
+          osc.stop(startTime + duration + 0.02);
+        } catch (e) {
+          // Ignore audio context restrictions if not yet interacted
+        }
+      }
+
+      playSpinStart() {
+        // Ascending cute bubble arpeggio
+        const notes = [392, 493.88, 587.33, 783.99];
+        notes.forEach((n, idx) => this.playTone(n, 'triangle', 0.09, idx * 0.045, 0.1));
+      }
+
+      playReelStop(reelIndex) {
+        // Soft woody kawaii pop per reel
+        const pitches = [330, 392, 440];
+        this.playTone(pitches[reelIndex] || 392, 'sine', 0.11, 0, 0.14);
+      }
+
+      playWin(isBigWin = false) {
+        if (isBigWin) {
+          // Mega love jackpot fanfare
+          const chord = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
+          chord.forEach((n, idx) => this.playTone(n, 'triangle', 0.28, idx * 0.08, 0.15));
+        } else {
+          // Cheerful win chime
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((n, idx) => this.playTone(n, 'sine', 0.2, idx * 0.07, 0.13));
+        }
+      }
+
+      playBoop() {
+        this.playTone(587.33, 'sine', 0.08, 0, 0.1);
+        this.playTone(880, 'sine', 0.1, 0.06, 0.1);
+      }
+
+      playCoinTopUp() {
+        [659.25, 783.99, 987.77, 1318.51].forEach((n, idx) =>
+          this.playTone(n, 'triangle', 0.16, idx * 0.06, 0.12)
+        );
+      }
+    }
+
+    /********************************************************************
+     * 5. WEIGHTED RNG (Random Number Generator)
+     ********************************************************************/
+    class WeightedRNG {
+      constructor(symbols) {
+        this.symbols = symbols;
+        this.totalWeight = symbols.reduce((acc, sym) => acc + sym.weight, 0);
+      }
+
+      pickSymbol() {
+        let roll = Math.random() * this.totalWeight;
+        for (const sym of this.symbols) {
+          if (roll < sym.weight) {
+            return sym;
+          }
+          roll -= sym.weight;
+        }
+        return this.symbols[this.symbols.length - 1];
+      }
+
+      /**
+       * Generates a 3x3 outcome matrix: matrix[reelIndex][rowIndex]
+       */
+      generateGrid() {
+        return [
+          [this.pickSymbol(), this.pickSymbol(), this.pickSymbol()],
+          [this.pickSymbol(), this.pickSymbol(), this.pickSymbol()],
+          [this.pickSymbol(), this.pickSymbol(), this.pickSymbol()]
+        ];
+      }
+    }
+
+    /********************************************************************
+     * 6. PAYLINE EVALUATOR (Wild Substitution & Couple Harmony Bonus)
+     ********************************************************************/
+    class PaylineEvaluator {
+      static evaluate(grid, totalBet) {
+        const winningLines = [];
+        const winningCells = new Set(); // format "reel-row"
+        let totalWin = 0;
+
+        for (const line of GAME_CONFIG.paylines) {
+          const s0 = grid[0][line.rows[0]];
+          const s1 = grid[1][line.rows[1]];
+          const s2 = grid[2][line.rows[2]];
+          const trio = [s0, s1, s2];
+
+          // Case A: All 3 are WILD ('hug')
+          if (trio.every(s => s.isWild)) {
+            const symConfig = GAME_CONFIG.symbols[0];
+            const payout = Math.round(totalBet * symConfig.multiplier);
+            totalWin += payout;
+            winningLines.push({
+              line,
+              symbol: symConfig,
+              payout,
+              label: `3x ${symConfig.name}`
+            });
+            line.rows.forEach((r, c) => winningCells.add(`${c}-${r}`));
+            continue;
+          }
+
+          // Case B: Standard 3-of-a-Kind with Wild ('hug') substitution
+          const nonWilds = trio.filter(s => !s.isWild);
+          const firstTargetId = nonWilds[0].id;
+          const isThreeOfAKind = nonWilds.every(s => s.id === firstTargetId);
+
+          if (isThreeOfAKind) {
+            const targetSym = nonWilds[0];
+            const payout = Math.round(totalBet * targetSym.multiplier);
+            totalWin += payout;
+            winningLines.push({
+              line,
+              symbol: targetSym,
+              payout,
+              label: `3x ${targetSym.name}`
+            });
+            line.rows.forEach((r, c) => winningCells.add(`${c}-${r}`));
+            continue;
+          }
+
+          // Case C: Special "Bubu & Dudu Couple Harmony" Bonus!
+          // If all 3 symbols on a payline belong to {bubu, dudu, hug}, award a 3x Harmony win
+          const isCoupleCombo = trio.every(
+            s => s.id === 'bubu' || s.id === 'dudu' || s.id === 'hug'
+          );
+          if (isCoupleCombo) {
+            const payout = Math.round(totalBet * 3);
+            totalWin += payout;
+            winningLines.push({
+              line,
+              symbol: GAME_CONFIG.symbols[0],
+              payout,
+              label: `Bubu & Dudu Harmony (3x)`
+            });
+            line.rows.forEach((r, c) => winningCells.add(`${c}-${r}`));
+          }
+        }
+
+        return {
+          totalWin,
+          winningLines,
+          winningCells: Array.from(winningCells)
+        };
+      }
+    }
+
+    /********************************************************************
+     * 7. MAIN SLOT MACHINE CONTROLLER & UI MANAGER
+     ********************************************************************/
+    class BubuDuduSlotGame {
+      constructor() {
+        this.audio = new AudioSynthesizer();
+        this.rng = new WeightedRNG(GAME_CONFIG.symbols);
+
+        // Load saved balance or default to 500
+        const savedCoins = parseInt(localStorage.getItem('bubuDuduCoins'), 10);
+        this.balance = Number.isFinite(savedCoins) && savedCoins >= 10
+          ? savedCoins
+          : GAME_CONFIG.startingBalance;
+
+        this.betIndex = GAME_CONFIG.defaultBetIndex;
+        this.lastWin = 0;
+        this.isSpinning = false;
+        this.autoSpinActive = false;
+        this.turboMode = false;
+        this.autoSpinTimer = null;
+
+        // Current 3x3 visible symbol grid
+        this.currentGrid = [
+          [GAME_CONFIG.symbols[1], GAME_CONFIG.symbols[0], GAME_CONFIG.symbols[3]],
+          [GAME_CONFIG.symbols[4], GAME_CONFIG.symbols[0], GAME_CONFIG.symbols[5]],
+          [GAME_CONFIG.symbols[2], GAME_CONFIG.symbols[0], GAME_CONFIG.symbols[6]]
+        ];
+
+        this.cacheDOM();
+        this.populatePaytableModal();
+        this.renderMascot('idle', 'Cozy Time 💕', 'Tap SPIN or press Spacebar for sweet treats with Bubu & Dudu!');
+        this.renderInitialReels();
+        this.updateStatsUI();
+        this.bindEvents();
+      }
+
+      get currentBet() {
+        return GAME_CONFIG.betOptions[this.betIndex];
+      }
+
+      cacheDOM() {
+        this.reelStrips = [
+          document.getElementById('reelStrip0'),
+          document.getElementById('reelStrip1'),
+          document.getElementById('reelStrip2')
+        ];
+        this.reelCols = [
+          document.getElementById('reelCol0'),
+          document.getElementById('reelCol1'),
+          document.getElementById('reelCol2')
+        ];
+        this.paylineOverlay = document.getElementById('paylineOverlay');
+        this.balanceDisplay = document.getElementById('balanceDisplay');
+        this.betDisplay = document.getElementById('betDisplay');
+        this.lastWinDisplay = document.getElementById('lastWinDisplay');
+        this.winTickerText = document.getElementById('winTickerText');
+
+        this.mascotStage = document.getElementById('mascotStage');
+        this.mascotArtwork = document.getElementById('mascotArtwork');
+        this.mascotBadge = document.getElementById('mascotBadge');
+        this.mascotSpeech = document.getElementById('mascotSpeech');
+
+        this.btnSpin = document.getElementById('btnSpin');
+        this.spinBtnText = document.getElementById('spinBtnText');
+        this.btnAutoSpin = document.getElementById('btnAutoSpin');
+        this.autoSpinText = document.getElementById('autoSpinText');
+        this.btnBetDown = document.getElementById('btnBetDown');
+        this.btnBetUp = document.getElementById('btnBetUp');
+        this.betPills = document.querySelectorAll('.bet-pill');
+
+        this.btnPaytable = document.getElementById('btnPaytable');
+        this.paytableModal = document.getElementById('paytableModal');
+        this.btnCloseModal = document.getElementById('btnCloseModal');
+        this.paytableGrid = document.getElementById('paytableGrid');
+
+        this.btnFreeTreats = document.getElementById('btnFreeTreats');
+        this.btnTurbo = document.getElementById('btnTurbo');
+        this.turboLabel = document.getElementById('turboLabel');
+        this.btnSound = document.getElementById('btnSound');
+        this.soundIcon = document.getElementById('soundIcon');
+        this.soundLabel = document.getElementById('soundLabel');
+        this.particleLayer = document.getElementById('particleLayer');
+      }
+
+      populatePaytableModal() {
+        this.paytableGrid.innerHTML = GAME_CONFIG.symbols.map(sym => `
+          <div class="flex items-center gap-3 bg-white border-2 border-[#5C3A21] rounded-2xl p-2.5 shadow-[0_3px_0_#5C3A21]">
+            <div class="w-14 h-14 rounded-xl flex items-center justify-center shrink-0" style="background:${sym.bg}">
+              ${SVG_ART[sym.id]}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="font-display text-sm text-[#5C3A21] truncate">${sym.name}</div>
+              <div class="text-[11px] font-bold text-[#8B5A36]">${sym.tag}</div>
+              <div class="mt-1 inline-block bg-[#FFE4EC] border border-[#5C3A21] rounded-lg px-2 py-0.5 font-display text-xs text-[#E85D82]">
+                3x = ${sym.multiplier}x Bet
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      getCellHeight() {
+        return window.innerWidth <= 640 ? 82 : 100;
+      }
+
+      createSymbolCellHTML(sym, reelIdx = null, rowIdx = null) {
+        const cellAttr = (reelIdx !== null && rowIdx !== null)
+          ? `data-cell="${reelIdx}-${rowIdx}"`
+          : '';
+        return `
+          <div class="symbol-cell">
+            <div class="symbol-card" ${cellAttr} style="background:${sym.bg}">
+              ${SVG_ART[sym.id]}
+            </div>
+          </div>
+        `;
+      }
+
+      renderInitialReels() {
+        for (let r = 0; r < 3; r++) {
+          const strip = this.reelStrips[r];
+          strip.style.transition = 'none';
+          strip.style.transform = 'translateY(0px)';
+          strip.innerHTML = [0, 1, 2]
+            .map(rowIdx => this.createSymbolCellHTML(this.currentGrid[r][rowIdx], r, rowIdx))
+            .join('');
+        }
+      }
+
+      renderMascot(mood, badgeText, speechText) {
+        this.mascotArtwork.className = `w-44 h-24 sm:w-52 sm:h-28 flex items-center justify-center mascot-${mood === 'jackpot' || mood === 'refill' ? 'win' : mood}`;
+        this.mascotArtwork.innerHTML = MascotRenderer.getSVG(mood);
+        this.mascotBadge.textContent = badgeText;
+        this.mascotSpeech.textContent = speechText;
+      }
+
+      updateStatsUI() {
+        this.balanceDisplay.textContent = this.balance.toLocaleString();
+        this.betDisplay.textContent = this.currentBet;
+        this.lastWinDisplay.textContent = this.lastWin.toLocaleString();
+
+        localStorage.setItem('bubuDuduCoins', this.balance);
+
+        // Highlight active quick-bet pill
+        this.betPills.forEach(pill => {
+          const val = parseInt(pill.dataset.bet, 10);
+          if (val === this.currentBet) {
+            pill.className = 'bet-pill px-2.5 py-1 rounded-xl font-display text-xs sm:text-sm border-2 border-[#5C3A21] bg-[#FF85A2] text-white transition';
+          } else {
+            pill.className = 'bet-pill px-2.5 py-1 rounded-xl font-display text-xs sm:text-sm border-2 border-transparent hover:border-[#5C3A21] text-[#5C3A21] transition';
+          }
+        });
+
+        // Pulse "+ Free Treats" button if low on coins
+        if (this.balance < this.currentBet) {
+          this.btnFreeTreats.classList.add('animate-bounce');
+        } else {
+          this.btnFreeTreats.classList.remove('animate-bounce');
+        }
+      }
+
+      async spin() {
+        if (this.isSpinning) return;
+
+        // Check if player has enough Love Coins
+        if (this.balance < this.currentBet) {
+          this.audio.playBoop();
+          this.renderMascot(
+            'miss',
+            'Out of Treats! 🧋',
+            'Oops! Not enough Love Coins for this bet. Click "+ Free Treats" above or lower your bet!'
+          );
+          this.winTickerText.textContent = '💡 Tap "+ Free Treats" at the top for +250 free Love Coins!';
+          if (this.autoSpinActive) this.toggleAutoSpin(false);
+          return;
+        }
+
+        this.isSpinning = true;
+        this.clearPaylineOverlay();
+        this.setControlsDisabled(true);
+
+        // Deduct bet
+        this.balance -= this.currentBet;
+        this.updateStatsUI();
+
+        this.audio.playSpinStart();
+        this.renderMascot(
+          'spinning',
+          'Spinning!! ✨',
+          'Bubu & Dudu are cheering for a big sweet combo!! 🐾💖'
+        );
+        this.winTickerText.textContent = '✨ Good luck! Watching the reels spin... ✨';
+
+        // Generate new target 3x3 outcome grid
+        const nextGrid = this.rng.generateGrid();
+        const cellHeight = this.getCellHeight();
+
+        // Build scrolling strip for each reel and animate with staggered stop times
+        const spinPromises = [0, 1, 2].map(reelIdx => {
+          return new Promise(resolve => {
+            const strip = this.reelStrips[reelIdx];
+            const fillerCount = this.turboMode ? 8 + reelIdx * 3 : 14 + reelIdx * 5;
+            const durationMs = this.turboMode ? 480 + reelIdx * 160 : 950 + reelIdx * 340;
+
+            // Construct DOM strip: [Target3Rows (top), ...RandomFillers, Current3Rows (bottom)]
+            // Starting at bottom and translating to Y=0 so reels roll TOP-TO-BOTTOM naturally!
+            let stripHTML = '';
+            // Top 3 rows: final landing symbols
+            for (let row = 0; row < 3; row++) {
+              stripHTML += this.createSymbolCellHTML(nextGrid[reelIdx][row], reelIdx, row);
+            }
+            // Middle filler symbols
+            for (let f = 0; f < fillerCount; f++) {
+              stripHTML += this.createSymbolCellHTML(this.rng.pickSymbol());
+            }
+            // Bottom 3 rows: previous visible symbols
+            for (let row = 0; row < 3; row++) {
+              stripHTML += this.createSymbolCellHTML(this.currentGrid[reelIdx][row]);
+            }
+
+            const totalMovedCells = fillerCount + 3;
+            const startOffsetPx = -totalMovedCells * cellHeight;
+
+            strip.style.transition = 'none';
+            strip.innerHTML = stripHTML;
+            strip.style.transform = `translateY(${startOffsetPx}px)`;
+
+            // Force reflow before applying transition
+            void strip.offsetHeight;
+
+            strip.style.transition = `transform ${durationMs}ms cubic-bezier(0.16, 1, 0.3, 1)`;
+            strip.style.transform = 'translateY(0px)';
+
+            setTimeout(() => {
+              this.audio.playReelStop(reelIdx);
+              // Clean up strip so only the 3 landed rows remain in DOM
+              strip.style.transition = 'none';
+              strip.innerHTML = [0, 1, 2]
+                .map(row => this.createSymbolCellHTML(nextGrid[reelIdx][row], reelIdx, row))
+                .join('');
+              strip.style.transform = 'translateY(0px)';
+              resolve();
+            }, durationMs + 30);
+          });
+        });
+
+        await Promise.all(spinPromises);
+
+        this.currentGrid = nextGrid;
+        this.evaluateSpinOutcome();
+      }
+
+      evaluateSpinOutcome() {
+        const result = PaylineEvaluator.evaluate(this.currentGrid, this.currentBet);
+
+        if (result.totalWin > 0) {
+          const isBigWin = result.totalWin >= this.currentBet * 8;
+          this.audio.playWin(isBigWin);
+
+          this.balance += result.totalWin;
+          this.animateCoinCountUp(result.totalWin);
+          this.updateStatsUI();
+
+          // Highlight winning cells & draw SVG paylines
+          this.highlightWinningCells(result.winningCells);
+          this.drawPaylines(result.winningLines.map(w => w.line));
+
+          // Spawn floating heart/treat particles
+          this.spawnCelebrationParticles(isBigWin ? 24 : 12);
+
+          // Format ticker summary
+          const summary = result.winningLines
+            .map(w => `Line ${w.line.id}: ${w.label} (+${w.payout})`)
+            .join(' • ');
+          this.winTickerText.textContent = `🎉 WIN +${result.totalWin} Coins! (${summary})`;
+
+          if (isBigWin) {
+            this.renderMascot(
+              'jackpot',
+              'MEGA LOVE WIN!! 💖',
+              `YAY!! Bubu & Dudu are hugging tight! You won ${result.totalWin} Love Coins!! 🥳✨`
+            );
+          } else {
+            this.renderMascot(
+              'win',
+              'Sweet Win! 🍰',
+              `Hooray! You won ${result.totalWin} Love Coins! Treat time for Bubu & Dudu! 💕`
+            );
+          }
+        } else {
+          // Miss state
+          const missMessages = [
+            'Aww, so close! Dudu is patting Bubu for extra luck on the next spin! 🥺💕',
+            'No match this time, but Bubu still believes in your lucky paws! 🐾',
+            'Almost had it! Let’s spin again for sweet boba & strawberry cake! 🧋🍰'
+          ];
+          const msg = missMessages[Math.floor(Math.random() * missMessages.length)];
+          this.renderMascot('miss', 'Try Again 🥺', msg);
+          this.winTickerText.textContent = '💫 No winning line this spin — try another spin!';
+        }
+
+        this.isSpinning = false;
+        this.setControlsDisabled(false);
+
+        // Schedule next spin if Auto Spin is enabled
+        if (this.autoSpinActive) {
+          this.autoSpinTimer = setTimeout(() => {
+            if (this.autoSpinActive && !this.isSpinning) {
+              this.spin();
+            }
+          }, this.turboMode ? 550 : 1100);
+        }
+      }
+
+      animateCoinCountUp(targetWin) {
+        const startTime = performance.now();
+        const duration = 550;
+        const step = (now) => {
+          const progress = Math.min((now - startTime) / duration, 1);
+          this.lastWin = Math.round(targetWin * progress);
+          this.lastWinDisplay.textContent = this.lastWin.toLocaleString();
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          }
+        };
+        requestAnimationFrame(step);
+      }
+
+      highlightWinningCells(cellKeys) {
+        cellKeys.forEach(key => {
+          const el = document.querySelector(`[data-cell="${key}"]`);
+          if (el) el.classList.add('winning-cell');
+        });
+      }
+
+      clearPaylineOverlay() {
+        this.paylineOverlay.innerHTML = '';
+        document.querySelectorAll('.winning-cell').forEach(el => {
+          el.classList.remove('winning-cell');
+        });
+      }
+
+      drawPaylines(lines) {
+        this.paylineOverlay.innerHTML = lines.map(line => {
+          const pointsStr = line.coords.map(pt => pt.join(',')).join(' ');
+          return `
+            <g>
+              <polyline
+                points="${pointsStr}"
+                fill="none"
+                stroke="#5C3A21"
+                stroke-width="10"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                opacity="0.85"
+              />
+              <polyline
+                points="${pointsStr}"
+                fill="none"
+                stroke="${line.color}"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="payline-path"
+              />
+            </g>
+          `;
+        }).join('');
+      }
+
+      spawnCelebrationParticles(count = 14) {
+        const emojis = ['💖', '💕', '✨', '🧋', '🍑', '🍰', '🌸', '💝'];
+        const rect = this.mascotStage.getBoundingClientRect();
+
+        for (let i = 0; i < count; i++) {
+          const span = document.createElement('span');
+          span.className = 'floating-particle text-xl sm:text-2xl';
+          span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+          const x = rect.left + Math.random() * rect.width;
+          const y = rect.top + rect.height * 0.6 + (Math.random() * 40 - 20);
+
+          span.style.left = `${x}px`;
+          span.style.top = `${y}px`;
+          span.style.animationDelay = `${Math.random() * 0.35}s`;
+
+          this.particleLayer.appendChild(span);
+          setTimeout(() => span.remove(), 1850);
+        }
+      }
+
+      setControlsDisabled(disabled) {
+        this.btnSpin.disabled = disabled;
+        this.btnBetDown.disabled = disabled;
+        this.btnBetUp.disabled = disabled;
+        this.betPills.forEach(p => (p.disabled = disabled));
+      }
+
+      toggleAutoSpin(forceState = null) {
+        this.autoSpinActive = forceState !== null ? forceState : !this.autoSpinActive;
+        if (this.autoSpinTimer) {
+          clearTimeout(this.autoSpinTimer);
+          this.autoSpinTimer = null;
+        }
+
+        if (this.autoSpinActive) {
+          this.btnAutoSpin.classList.remove('bg-[#FFFDF9]', 'text-[#5C3A21]');
+          this.btnAutoSpin.classList.add('bg-[#FFD166]', 'text-[#5C3A21]');
+          this.autoSpinText.textContent = 'STOP';
+          if (!this.isSpinning) this.spin();
+        } else {
+          this.btnAutoSpin.classList.remove('bg-[#FFD166]');
+          this.btnAutoSpin.classList.add('bg-[#FFFDF9]', 'text-[#5C3A21]');
+          this.autoSpinText.textContent = 'AUTO';
+        }
+      }
+
+      bindEvents() {
+        // Spin Button
+        this.btnSpin.addEventListener('click', () => this.spin());
+
+        // Spacebar shortcut to spin
+        window.addEventListener('keydown', (e) => {
+          if (e.code === 'Space' && this.paytableModal.classList.contains('hidden')) {
+            e.preventDefault();
+            this.spin();
+          }
+        });
+
+        // Auto Spin toggle
+        this.btnAutoSpin.addEventListener('click', () => {
+          this.audio.playBoop();
+          this.toggleAutoSpin();
+        });
+
+        // Bet Down / Up
+        this.btnBetDown.addEventListener('click', () => {
+          if (this.isSpinning) return;
+          this.audio.playBoop();
+          this.betIndex = Math.max(0, this.betIndex - 1);
+          this.updateStatsUI();
+        });
+
+        this.btnBetUp.addEventListener('click', () => {
+          if (this.isSpinning) return;
+          this.audio.playBoop();
+          this.betIndex = Math.min(GAME_CONFIG.betOptions.length - 1, this.betIndex + 1);
+          this.updateStatsUI();
+        });
+
+        // Quick Bet Pills
+        this.betPills.forEach((pill, idx) => {
+          pill.addEventListener('click', () => {
+            if (this.isSpinning) return;
+            this.audio.playBoop();
+            this.betIndex = idx;
+            this.updateStatsUI();
+          });
+        });
+
+        // Free Treats Top-Up Button
+        this.btnFreeTreats.addEventListener('click', () => {
+          this.audio.playCoinTopUp();
+          this.balance += GAME_CONFIG.freeTreatTopUp;
+          this.updateStatsUI();
+          this.spawnCelebrationParticles(10);
+          this.renderMascot(
+            'refill',
+            'Treat Refill! 🧋',
+            `Yum!! Bubu & Dudu shared +${GAME_CONFIG.freeTreatTopUp} free Love Coins with you! 💖`
+          );
+          this.winTickerText.textContent = `🧋 +${GAME_CONFIG.freeTreatTopUp} Free Love Coins added to your balance!`;
+        });
+
+        // Interactive Mascot Stage Click (Pet Bubu & Dudu)
+        this.mascotStage.addEventListener('click', () => {
+          if (this.isSpinning) return;
+          this.audio.playBoop();
+          this.spawnCelebrationParticles(6);
+          const cuddleLines = [
+            'Hehe! Bubu & Dudu love head pats and warm hugs! 🐼💖🐻',
+            'Dudu brought Bubu a sweet strawberry shortcake! 🍰✨',
+            'Bubu is doing a happy panda dance for your next spin! 🐾💕'
+          ];
+          const pick = cuddleLines[Math.floor(Math.random() * cuddleLines.length)];
+          this.renderMascot('win', 'Happy Bears! 🥰', pick);
+        });
+
+        // Payline Badges Hover / Click to Preview
+        document.querySelectorAll('.payline-badge').forEach(badge => {
+          const lineId = parseInt(badge.dataset.line, 10);
+          const lineObj = GAME_CONFIG.paylines.find(l => l.id === lineId);
+
+          badge.addEventListener('mouseenter', () => {
+            if (this.isSpinning || !lineObj) return;
+            this.drawPaylines([lineObj]);
+            this.winTickerText.textContent = `🔍 Previewing Payline ${lineObj.id}: ${lineObj.name}`;
+          });
+
+          badge.addEventListener('mouseleave', () => {
+            if (this.isSpinning) return;
+            this.clearPaylineOverlay();
+          });
+
+          badge.addEventListener('click', () => {
+            if (this.isSpinning || !lineObj) return;
+            this.audio.playBoop();
+            this.drawPaylines([lineObj]);
+            this.winTickerText.textContent = `🔍 Payline ${lineObj.id}: ${lineObj.name}`;
+          });
+        });
+
+        // Turbo Spin Toggle
+        this.btnTurbo.addEventListener('click', () => {
+          this.audio.playBoop();
+          this.turboMode = !this.turboMode;
+          this.turboLabel.textContent = this.turboMode ? 'Turbo ON' : 'Normal';
+          this.btnTurbo.classList.toggle('bg-[#FFD166]', this.turboMode);
+          this.btnTurbo.classList.toggle('bg-[#FFFDF9]', !this.turboMode);
+        });
+
+        // Sound Mute/Unmute Toggle
+        this.btnSound.addEventListener('click', () => {
+          this.audio.muted = !this.audio.muted;
+          this.soundIcon.textContent = this.audio.muted ? '🔇' : '🔊';
+          this.soundLabel.textContent = this.audio.muted ? 'Muted' : 'SFX On';
+          if (!this.audio.muted) this.audio.playBoop();
+        });
+
+        // Paytable Modal Open / Close
+        this.btnPaytable.addEventListener('click', () => {
+          this.audio.playBoop();
+          this.paytableModal.classList.remove('hidden');
+          this.paytableModal.classList.add('flex');
+        });
+
+        this.btnCloseModal.addEventListener('click', () => {
+          this.audio.playBoop();
+          this.paytableModal.classList.add('hidden');
+          this.paytableModal.classList.remove('flex');
+        });
+
+        this.paytableModal.addEventListener('click', (e) => {
+          if (e.target === this.paytableModal) {
+            this.paytableModal.classList.add('hidden');
+            this.paytableModal.classList.remove('flex');
+          }
+        });
+
+        // Handle Responsive Reel Height Recalculation
+        window.addEventListener('resize', () => {
+          if (!this.isSpinning) {
+            this.renderInitialReels();
+          }
+        });
+      }
+    }
+
+    // Initialize the game when the window loads
+    window.onload = function () {
+      window.bubuDuduSlots = new BubuDuduSlotGame();
+    };
+  </script>
+</body>
+</html>
