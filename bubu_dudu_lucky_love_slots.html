@@ -545,97 +545,103 @@
      ********************************************************************/
     const SVG_ART = {
       // 1. Bubu & Dudu Hug (Jackpot / Wild Symbol)
+      // Meme-accurate: Bubu is the panda (dark ears + bow tie), Dudu is the brown bear
       hug: `
         <svg viewBox="0 0 100 100" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-xs">
-          <!-- Warm glowing heart backdrop -->
-          <path d="M50 88 C20 68 8 44 18 27 C26 14 42 16 50 28 C58 16 74 14 82 27 C92 44 80 68 50 88 Z" fill="#FF6B93" stroke="#5C3A21" stroke-width="3.5"/>
-          <!-- Dudu (Left - Warm Brown Bear) -->
-          <g transform="translate(-8, 6)">
-            <circle cx="30" cy="36" r="7" fill="#B87A4B" stroke="#5C3A21" stroke-width="3"/>
-            <circle cx="52" cy="34" r="7" fill="#B87A4B" stroke="#5C3A21" stroke-width="3"/>
-            <ellipse cx="42" cy="52" rx="20" ry="18" fill="#C68B59" stroke="#5C3A21" stroke-width="3.2"/>
-            <ellipse cx="44" cy="55" rx="8" ry="6.5" fill="#FFF3E0"/>
+          <!-- Soft heart backdrop -->
+          <path d="M50 88 C20 68 8 44 18 27 C26 14 42 16 50 28 C58 16 74 14 82 27 C92 44 80 68 50 88 Z" fill="#FFDCE7" stroke="#F2A9C3" stroke-width="2"/>
+          <!-- Floating heart above the hug -->
+          <path d="M50 27 C45.5 21.5 42.5 17.5 45 14.5 C47 12.3 49.8 14 50 16 C50.2 14 53 12.3 55 14.5 C57.5 17.5 54.5 21.5 50 27 Z" fill="#FF6B93" stroke="#E85D82" stroke-width="1.4"/>
+          <circle cx="40" cy="15" r="1.6" fill="#FFB6C9"/>
+          <circle cx="60" cy="15" r="1.6" fill="#FFB6C9"/>
+          <!-- DUDU (Right - Brown Bear, drawn first so Bubu leans in front) -->
+          <g transform="rotate(-8 60 46)">
+            <circle cx="49" cy="35" r="6" fill="#C89B76" stroke="#5C3A21" stroke-width="2"/>
+            <circle cx="49" cy="35" r="3.8" fill="#4A2E1F"/>
+            <circle cx="71" cy="35" r="6" fill="#C89B76" stroke="#5C3A21" stroke-width="2"/>
+            <circle cx="71" cy="35" r="3.8" fill="#4A2E1F"/>
+            <ellipse cx="60" cy="66" rx="12" ry="11" fill="#C89B76" stroke="#5C3A21" stroke-width="2.4"/>
+            <path d="M 60 31 C 48 31 44 37 44 46 C 44 55 50 61 60 61 C 70 61 76 55 76 46 C 76 37 72 31 60 31 Z" fill="#C89B76" stroke="#5C3A21" stroke-width="2.4"/>
             <!-- Happy closed eyes -->
-            <path d="M34 48 Q37 44 40 48" fill="none" stroke="#5C3A21" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M47 47 Q50 43 53 47" fill="none" stroke="#5C3A21" stroke-width="2.6" stroke-linecap="round"/>
-            <!-- Nose & smile -->
-            <ellipse cx="44" cy="53" rx="2.5" ry="1.8" fill="#5C3A21"/>
-            <path d="M41 56 Q44 59 47 56" fill="none" stroke="#5C3A21" stroke-width="2.2" stroke-linecap="round"/>
-            <ellipse cx="32" cy="53" rx="4" ry="2.5" fill="#FF85A2" opacity="0.75"/>
+            <path d="M51.5 44 Q54 41 56.5 44" fill="none" stroke="#3B2A1F" stroke-width="2" stroke-linecap="round"/>
+            <path d="M63.5 44 Q66 41 68.5 44" fill="none" stroke="#3B2A1F" stroke-width="2" stroke-linecap="round"/>
+            <!-- Tongue-out happy mouth -->
+            <path d="M56.5 49 Q60 47.5 63.5 49 Q63.5 55 60 56 Q56.5 55 56.5 49 Z" fill="#3B2A1F"/>
+            <ellipse cx="60" cy="53.5" rx="2.2" ry="1.8" fill="#FF7B9C"/>
+            <!-- Warm orange-yellow blush -->
+            <ellipse cx="70" cy="50" rx="3.5" ry="2.4" fill="#F5BC55" opacity="0.95"/>
           </g>
-          <!-- Bubu (Right - Cute White Panda Bear) -->
-          <g transform="translate(8, 6)">
-            <circle cx="48" cy="34" r="7" fill="#3B2818" stroke="#5C3A21" stroke-width="3"/>
-            <circle cx="70" cy="36" r="7" fill="#3B2818" stroke="#5C3A21" stroke-width="3"/>
-            <ellipse cx="58" cy="52" rx="20" ry="18" fill="#FFFFFF" stroke="#5C3A21" stroke-width="3.2"/>
+          <!-- BUBU (Left - Panda with dark ears & bow tie, in front) -->
+          <g transform="rotate(8 40 46)">
+            <circle cx="29" cy="35" r="6" fill="#3B2A1F" stroke="#5C3A21" stroke-width="2"/>
+            <circle cx="51" cy="35" r="6" fill="#3B2A1F" stroke="#5C3A21" stroke-width="2"/>
+            <ellipse cx="40" cy="66" rx="12" ry="11" fill="#FFFFFF" stroke="#5C3A21" stroke-width="2.4"/>
+            <path d="M 40 32 C 28 32 23.5 38 23.5 46 C 23.5 55 30 61 40 61 C 50 61 56.5 55 56.5 46 C 56.5 38 52 32 40 32 Z" fill="#FFFFFF" stroke="#5C3A21" stroke-width="2.4"/>
             <!-- Happy closed eyes -->
-            <path d="M48 47 Q51 43 54 47" fill="none" stroke="#5C3A21" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M61 48 Q64 44 67 48" fill="none" stroke="#5C3A21" stroke-width="2.6" stroke-linecap="round"/>
-            <!-- Nose & smile -->
-            <ellipse cx="56" cy="53" rx="2.5" ry="1.8" fill="#5C3A21"/>
-            <path d="M53 56 Q56 59 59 56" fill="none" stroke="#5C3A21" stroke-width="2.2" stroke-linecap="round"/>
-            <ellipse cx="68" cy="53" rx="4.2" ry="2.6" fill="#FF85A2" opacity="0.8"/>
+            <path d="M31.5 44 Q34 41 36.5 44" fill="none" stroke="#3B2A1F" stroke-width="2" stroke-linecap="round"/>
+            <path d="M43.5 44 Q46 41 48.5 44" fill="none" stroke="#3B2A1F" stroke-width="2" stroke-linecap="round"/>
+            <!-- Tongue-out happy mouth -->
+            <path d="M36.5 49 Q40 47.5 43.5 49 Q43.5 55 40 56 Q36.5 55 36.5 49 Z" fill="#3B2A1F"/>
+            <ellipse cx="40" cy="53.5" rx="2.2" ry="1.8" fill="#FF7B9C"/>
+            <!-- Pink blush -->
+            <ellipse cx="30" cy="50" rx="3.5" ry="2.4" fill="#FFAFC0" opacity="0.9"/>
+            <!-- Signature bow tie under the chin -->
+            <path d="M40 61 L33 57.5 L33 64.5 Z" fill="#3B2A1F" stroke="#5C3A21" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M40 61 L47 57.5 L47 64.5 Z" fill="#3B2A1F" stroke="#5C3A21" stroke-width="1.4" stroke-linejoin="round"/>
+            <circle cx="40" cy="61" r="2.3" fill="#3B2A1F" stroke="#5C3A21" stroke-width="1.4"/>
           </g>
-          <!-- Hug Paws overlapping in center -->
-          <ellipse cx="46" cy="68" rx="6" ry="4.5" fill="#C68B59" stroke="#5C3A21" stroke-width="2.6"/>
-          <ellipse cx="55" cy="68" rx="6" ry="4.5" fill="#FFFFFF" stroke="#5C3A21" stroke-width="2.6"/>
+          <!-- Hugging paws wrapped around each other -->
+          <ellipse cx="47" cy="58" rx="5" ry="3.6" fill="#C89B76" stroke="#5C3A21" stroke-width="2" transform="rotate(-28 47 58)"/>
+          <ellipse cx="53" cy="62" rx="5" ry="3.6" fill="#FFFFFF" stroke="#5C3A21" stroke-width="2" transform="rotate(24 53 62)"/>
           <!-- WILD Ribbon Badge -->
           <rect x="20" y="76" width="60" height="17" rx="8.5" fill="#FFD166" stroke="#5C3A21" stroke-width="3"/>
           <text x="50" y="88" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="11.5" fill="#5C3A21">WILD HUG</text>
         </svg>
       `,
 
-      // 2. Bubu (Chubby White Panda Bear Face)
+      // 2. Bubu - The Panda: white face, dark round ears, pink blush & his signature bow tie
       bubu: `
         <svg viewBox="0 0 100 100" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-xs">
-          <circle cx="50" cy="52" r="40" fill="#FFE4EC" stroke="#FFB6C9" stroke-width="2"/>
-          <!-- Panda Ears -->
-          <circle cx="24" cy="27" r="10.5" fill="#3B2818" stroke="#5C3A21" stroke-width="3.2"/>
-          <circle cx="76" cy="27" r="10.5" fill="#3B2818" stroke="#5C3A21" stroke-width="3.2"/>
-          <!-- Chubby White Head -->
-          <ellipse cx="50" cy="54" rx="34" ry="29" fill="#FFFFFF" stroke="#5C3A21" stroke-width="3.5"/>
-          <!-- Cute Pink Bow on Ear -->
-          <path d="M64 22 L74 17 L72 27 Z" fill="#FF6B93" stroke="#5C3A21" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M84 22 L74 17 L76 27 Z" fill="#FF6B93" stroke="#5C3A21" stroke-width="2.2" stroke-linejoin="round"/>
-          <circle cx="74" cy="22" r="3" fill="#FFD166" stroke="#5C3A21" stroke-width="2"/>
-          <!-- Expressive Eyes -->
-          <circle cx="36" cy="50" r="4.5" fill="#3B2818"/>
-          <circle cx="34.5" cy="48.5" r="1.6" fill="#FFFFFF"/>
-          <circle cx="64" cy="50" r="4.5" fill="#3B2818"/>
-          <circle cx="62.5" cy="48.5" r="1.6" fill="#FFFFFF"/>
-          <!-- Pink Rosy Cheeks -->
-          <ellipse cx="26" cy="57" rx="6.5" ry="4" fill="#FF85A2" opacity="0.75"/>
-          <ellipse cx="74" cy="57" rx="6.5" ry="4" fill="#FF85A2" opacity="0.75"/>
-          <!-- Cute Button Nose & Cat-like Smile -->
-          <ellipse cx="50" cy="55" rx="3.5" ry="2.5" fill="#5C3A21"/>
-          <path d="M44 60 Q47 64 50 59 Q53 64 56 60" fill="none" stroke="#5C3A21" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="50" cy="52" r="40" fill="#FFF0F5" stroke="#FFD3E0" stroke-width="2"/>
+          <!-- Dark Round Panda Ears -->
+          <circle cx="24" cy="27" r="10" fill="#3B2A1F" stroke="#5C3A21" stroke-width="2.6"/>
+          <circle cx="76" cy="27" r="10" fill="#3B2A1F" stroke="#5C3A21" stroke-width="2.6"/>
+          <!-- Wide Rounded Head (reference shape: flat top, full cheeks) -->
+          <path d="M 50 27 C 32 27 18 38 18 53 C 18 70 33 81 50 81 C 67 81 82 70 82 53 C 82 38 68 27 50 27 Z" fill="#FFFFFF" stroke="#5C3A21" stroke-width="3"/>
+          <!-- Simple Dot Eyes -->
+          <circle cx="38" cy="49" r="3.6" fill="#3B2A1F"/>
+          <circle cx="62" cy="49" r="3.6" fill="#3B2A1F"/>
+          <!-- Soft Pink Blush -->
+          <ellipse cx="24" cy="59" rx="6" ry="4.2" fill="#FFAFC0" opacity="0.9"/>
+          <ellipse cx="76" cy="59" rx="6" ry="4.2" fill="#FFAFC0" opacity="0.9"/>
+          <!-- Little ω Mouth -->
+          <path d="M45 56 Q47.5 59 50 56 Q52.5 59 55 56" fill="none" stroke="#3B2A1F" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Signature Bow Tie -->
+          <path d="M50 87 L37 80.5 L37 93.5 Z" fill="#3B2A1F" stroke="#5C3A21" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M50 87 L63 80.5 L63 93.5 Z" fill="#3B2A1F" stroke="#5C3A21" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="50" cy="87" r="3.2" fill="#3B2A1F" stroke="#5C3A21" stroke-width="1.8"/>
         </svg>
       `,
 
-      // 3. Dudu (Chubby Warm Brown Bear Face)
+      // 3. Dudu - The Brown Bear: light caramel fur, dark inner ears, warm orange-yellow blush
       dudu: `
         <svg viewBox="0 0 100 100" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-xs">
-          <circle cx="50" cy="52" r="40" fill="#FFF3E0" stroke="#F3D0A4" stroke-width="2"/>
-          <!-- Brown Bear Ears -->
-          <circle cx="24" cy="27" r="10.5" fill="#B87A4B" stroke="#5C3A21" stroke-width="3.2"/>
-          <circle cx="24" cy="27" r="5" fill="#E6B88A"/>
-          <circle cx="76" cy="27" r="10.5" fill="#B87A4B" stroke="#5C3A21" stroke-width="3.2"/>
-          <circle cx="76" cy="27" r="5" fill="#E6B88A"/>
-          <!-- Chubby Warm Brown Head -->
-          <ellipse cx="50" cy="54" rx="34" ry="29" fill="#C68B59" stroke="#5C3A21" stroke-width="3.5"/>
-          <!-- Cream Snout -->
-          <ellipse cx="50" cy="59" rx="13" ry="10" fill="#FFF5E6" stroke="#5C3A21" stroke-width="2.5"/>
-          <!-- Expressive Eyes -->
-          <circle cx="36" cy="49" r="4.5" fill="#3B2818"/>
-          <circle cx="34.5" cy="47.5" r="1.6" fill="#FFFFFF"/>
-          <circle cx="64" cy="49" r="4.5" fill="#3B2818"/>
-          <circle cx="62.5" cy="47.5" r="1.6" fill="#FFFFFF"/>
-          <!-- Pink Rosy Cheeks -->
-          <ellipse cx="26" cy="57" rx="6.5" ry="4" fill="#FF85A2" opacity="0.75"/>
-          <ellipse cx="74" cy="57" rx="6.5" ry="4" fill="#FF85A2" opacity="0.75"/>
-          <!-- Cute Nose & Cozy Smile -->
-          <ellipse cx="50" cy="55" rx="4" ry="2.8" fill="#5C3A21"/>
-          <path d="M45 61 Q50 65 55 61" fill="none" stroke="#5C3A21" stroke-width="2.8" stroke-linecap="round"/>
+          <circle cx="50" cy="52" r="40" fill="#FFF3E6" stroke="#F3D9B8" stroke-width="2"/>
+          <!-- Round Ears with Dark Inner Ears -->
+          <circle cx="25" cy="27" r="10" fill="#C89B76" stroke="#5C3A21" stroke-width="2.6"/>
+          <circle cx="25" cy="27" r="6" fill="#4A2E1F"/>
+          <circle cx="75" cy="27" r="10" fill="#C89B76" stroke="#5C3A21" stroke-width="2.6"/>
+          <circle cx="75" cy="27" r="6" fill="#4A2E1F"/>
+          <!-- Rounded Caramel Head (reference shape) -->
+          <path d="M 50 27 C 32 27 19 38 19 55 C 19 72 33 84 50 84 C 67 84 81 72 81 55 C 81 38 68 27 50 27 Z" fill="#C89B76" stroke="#5C3A21" stroke-width="3"/>
+          <!-- Simple Dot Eyes -->
+          <circle cx="38" cy="51" r="3.6" fill="#3B2A1F"/>
+          <circle cx="62" cy="51" r="3.6" fill="#3B2A1F"/>
+          <!-- Warm Orange-Yellow Blush -->
+          <ellipse cx="24" cy="60" rx="6" ry="4.2" fill="#F5BC55" opacity="0.95"/>
+          <ellipse cx="76" cy="60" rx="6" ry="4.2" fill="#F5BC55" opacity="0.95"/>
+          <!-- Little ω Mouth -->
+          <path d="M45 58 Q47.5 61 50 58 Q52.5 61 55 58" fill="none" stroke="#3B2A1F" stroke-width="2.2" stroke-linecap="round"/>
         </svg>
       `,
 
@@ -732,39 +738,42 @@
         const isSpin = mood === 'spinning';
         const isMiss = mood === 'miss';
 
-        // Eyes based on mood
-        const duduEyes = isWin
-          ? `<path d="M42 46 Q46 41 50 46" fill="none" stroke="#5C3A21" stroke-width="2.8" stroke-linecap="round"/>
-             <path d="M58 46 Q62 41 66 46" fill="none" stroke="#5C3A21" stroke-width="2.8" stroke-linecap="round"/>`
-          : isMiss
-          ? `<path d="M42 47 L49 45 M59 45 L66 47" stroke="#5C3A21" stroke-width="2.6" stroke-linecap="round"/>
-             <circle cx="46" cy="48" r="2.5" fill="#5C3A21"/>
-             <circle cx="62" cy="48" r="2.5" fill="#5C3A21"/>
-             <path d="M40 52 Q39 57 42 57" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>`
-          : `<circle cx="45" cy="46" r="3.6" fill="#3B2818"/><circle cx="44" cy="44.8" r="1.3" fill="#FFF"/>
-             <circle cx="63" cy="46" r="3.6" fill="#3B2818"/><circle cx="62" cy="44.8" r="1.3" fill="#FFF"/>`;
-
+        // Eyes based on mood (Bubu = panda, Dudu = brown bear)
         const bubuEyes = isWin
-          ? `<path d="M114 46 Q118 41 122 46" fill="none" stroke="#5C3A21" stroke-width="2.8" stroke-linecap="round"/>
-             <path d="M130 46 Q134 41 138 46" fill="none" stroke="#5C3A21" stroke-width="2.8" stroke-linecap="round"/>`
+          ? `<path d="M42 45 Q46 40 50 45" fill="none" stroke="#3B2A1F" stroke-width="2.8" stroke-linecap="round"/>
+             <path d="M58 45 Q62 40 66 45" fill="none" stroke="#3B2A1F" stroke-width="2.8" stroke-linecap="round"/>`
           : isMiss
-          ? `<path d="M114 46 L120 48 M132 48 L138 46" stroke="#5C3A21" stroke-width="2.6" stroke-linecap="round"/>
-             <circle cx="118" cy="49" r="2.5" fill="#5C3A21"/>
-             <circle cx="134" cy="49" r="2.5" fill="#5C3A21"/>`
-          : `<circle cx="117" cy="46" r="3.6" fill="#3B2818"/><circle cx="116" cy="44.8" r="1.3" fill="#FFF"/>
-             <circle cx="135" cy="46" r="3.6" fill="#3B2818"/><circle cx="134" cy="44.8" r="1.3" fill="#FFF"/>`;
+          ? `<path d="M42 46 L49 44 M59 44 L66 46" stroke="#3B2A1F" stroke-width="2.6" stroke-linecap="round"/>
+             <circle cx="46" cy="47" r="2.5" fill="#3B2A1F"/>
+             <circle cx="62" cy="47" r="2.5" fill="#3B2A1F"/>
+             <path d="M40 51 Q39 56 42 56" fill="none" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>`
+          : `<circle cx="45" cy="45" r="3.6" fill="#3B2A1F"/>
+             <circle cx="63" cy="45" r="3.6" fill="#3B2A1F"/>`;
+
+        const duduEyes = isWin
+          ? `<path d="M114 45 Q118 40 122 45" fill="none" stroke="#3B2A1F" stroke-width="2.8" stroke-linecap="round"/>
+             <path d="M130 45 Q134 40 138 45" fill="none" stroke="#3B2A1F" stroke-width="2.8" stroke-linecap="round"/>`
+          : isMiss
+          ? `<path d="M114 46 L120 48 M132 48 L138 46" stroke="#3B2A1F" stroke-width="2.6" stroke-linecap="round"/>
+             <circle cx="118" cy="49" r="2.5" fill="#3B2A1F"/>
+             <circle cx="134" cy="49" r="2.5" fill="#3B2A1F"/>`
+          : `<circle cx="117" cy="45" r="3.6" fill="#3B2A1F"/>
+             <circle cx="135" cy="45" r="3.6" fill="#3B2A1F"/>`;
+
+        // ω cat mouths (no nose, just like the original art); tongue-out when happy
+        const mouthBubu = isWin || isSpin
+          ? `<path d="M50 54 Q54 52.5 58 54 Q58 61 54 62 Q50 61 50 54 Z" fill="#3B2A1F"/>
+             <ellipse cx="54" cy="59" rx="2.6" ry="2" fill="#FF7B9C"/>`
+          : isMiss
+          ? `<path d="M50 58 Q54 55 58 58" fill="none" stroke="#3B2A1F" stroke-width="2.4" stroke-linecap="round"/>`
+          : `<path d="M50 56 Q52 59 54 56 Q56 59 58 56" fill="none" stroke="#3B2A1F" stroke-width="2.2" stroke-linecap="round"/>`;
 
         const mouthDudu = isWin || isSpin
-          ? `<path d="M50 54 Q54 61 58 54 Z" fill="#FF6B93" stroke="#5C3A21" stroke-width="2"/>`
+          ? `<path d="M122 54 Q126 52.5 130 54 Q130 61 126 62 Q122 61 122 54 Z" fill="#3B2A1F"/>
+             <ellipse cx="126" cy="59" rx="2.6" ry="2" fill="#FF7B9C"/>`
           : isMiss
-          ? `<path d="M50 56 Q54 53 58 56" fill="none" stroke="#5C3A21" stroke-width="2.4" stroke-linecap="round"/>`
-          : `<path d="M50 54 Q54 58 58 54" fill="none" stroke="#5C3A21" stroke-width="2.4" stroke-linecap="round"/>`;
-
-        const mouthBubu = isWin || isSpin
-          ? `<path d="M122 54 Q126 61 130 54 Z" fill="#FF6B93" stroke="#5C3A21" stroke-width="2"/>`
-          : isMiss
-          ? `<path d="M122 56 Q126 53 130 56" fill="none" stroke="#5C3A21" stroke-width="2.4" stroke-linecap="round"/>`
-          : `<path d="M122 54 Q126 58 130 54" fill="none" stroke="#5C3A21" stroke-width="2.4" stroke-linecap="round"/>`;
+          ? `<path d="M122 58 Q126 55 130 58" fill="none" stroke="#3B2A1F" stroke-width="2.4" stroke-linecap="round"/>`
+          : `<path d="M122 56 Q124 59 126 56 Q128 59 130 56" fill="none" stroke="#3B2A1F" stroke-width="2.2" stroke-linecap="round"/>`;
 
         const centerDecoration = isWin
           ? `<path d="M90 30 C82 22 76 12 82 6 C86 2 90 5 90 9 C90 5 94 2 98 6 C104 12 98 22 90 30 Z" fill="#FF5C8A" stroke="#5C3A21" stroke-width="2.5"/>`
@@ -777,50 +786,56 @@
             <!-- Soft Ground Shadow -->
             <ellipse cx="90" cy="86" rx="68" ry="6" fill="#5C3A21" opacity="0.12"/>
 
-            <!-- DUDU (Left - Warm Brown Bear) -->
-            <g transform="${isWin ? 'translate(8, 0)' : ''}">
-              <!-- Ears -->
-              <circle cx="35" cy="24" r="8" fill="#B87A4B" stroke="#5C3A21" stroke-width="2.8"/>
-              <circle cx="73" cy="24" r="8" fill="#B87A4B" stroke="#5C3A21" stroke-width="2.8"/>
-              <!-- Chubby Body -->
-              <ellipse cx="54" cy="72" rx="22" ry="16" fill="#C68B59" stroke="#5C3A21" stroke-width="2.8"/>
-              <ellipse cx="54" cy="73" rx="13" ry="10" fill="#FFF5E6"/>
-              <!-- Head -->
-              <ellipse cx="54" cy="46" rx="26" ry="22" fill="#C68B59" stroke="#5C3A21" stroke-width="3"/>
-              <!-- Cream Snout -->
-              <ellipse cx="54" cy="52" rx="10" ry="7.5" fill="#FFF5E6"/>
-              <ellipse cx="54" cy="49" rx="3" ry="2" fill="#5C3A21"/>
-              <!-- Cheeks -->
-              <ellipse cx="36" cy="51" rx="5" ry="3" fill="#FF85A2" opacity="0.8"/>
-              <ellipse cx="72" cy="51" rx="5" ry="3" fill="#FF85A2" opacity="0.8"/>
-              ${duduEyes}
-              ${mouthDudu}
-              <!-- Arms -->
-              <ellipse cx="${isSpin || isWin ? '28' : '32'}" cy="${isSpin || isWin ? '58' : '68'}" rx="7" ry="4.5" fill="#C68B59" stroke="#5C3A21" stroke-width="2.5" transform="rotate(${isSpin || isWin ? '-35 28 58' : '15 32 68'})"/>
-              <ellipse cx="74" cy="65" rx="7" ry="4.5" fill="#C68B59" stroke="#5C3A21" stroke-width="2.5" transform="rotate(-15 74 65)"/>
+            <!-- BUBU (Left - Panda with dark ears & signature bow tie; smaller than Dudu, leans in like the memes) -->
+            <g transform="${isWin ? 'translate(8, 0) rotate(4 54 60)' : 'rotate(2.5 54 60)'}">
+              <g transform="translate(54 60) scale(0.9) translate(-54 -60)">
+                <!-- Dark Round Ears -->
+                <circle cx="33" cy="22" r="8" fill="#3B2A1F" stroke="#5C3A21" stroke-width="2.8"/>
+                <circle cx="75" cy="22" r="8" fill="#3B2A1F" stroke="#5C3A21" stroke-width="2.8"/>
+                <!-- Chubby White Body -->
+                <ellipse cx="54" cy="72" rx="22" ry="16" fill="#FFFFFF" stroke="#5C3A21" stroke-width="2.8"/>
+                <!-- Tiny Black Feet (panda feet are black, like the originals) -->
+                <ellipse cx="47" cy="91" rx="5" ry="4" fill="#3B2A1F" stroke="#5C3A21" stroke-width="2"/>
+                <ellipse cx="61" cy="91" rx="5" ry="4" fill="#3B2A1F" stroke="#5C3A21" stroke-width="2"/>
+                <!-- Wide Rounded Head (reference shape) -->
+                <path d="M 54 23 C 37 23 26 33 26 46 C 26 61 39 69 54 69 C 69 69 82 61 82 46 C 82 33 71 23 54 23 Z" fill="#FFFFFF" stroke="#5C3A21" stroke-width="3"/>
+                <!-- Signature Bow Tie on the chest, well below the chin -->
+                <path d="M54 71 L44 66.5 L44 75.5 Z" fill="#3B2A1F" stroke="#5C3A21" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M54 71 L64 66.5 L64 75.5 Z" fill="#3B2A1F" stroke="#5C3A21" stroke-width="1.8" stroke-linejoin="round"/>
+                <circle cx="54" cy="71" r="3" fill="#3B2A1F" stroke="#5C3A21" stroke-width="1.8"/>
+                <!-- Pink Blush -->
+                <ellipse cx="36" cy="51" rx="5" ry="3" fill="#FFAFC0" opacity="0.9"/>
+                <ellipse cx="72" cy="51" rx="5" ry="3" fill="#FFAFC0" opacity="0.9"/>
+                ${bubuEyes}
+                ${mouthBubu}
+                <!-- Arms (inner paw reaches out to hold Dudu's paw) -->
+                <ellipse cx="${isSpin || isWin ? '28' : '32'}" cy="${isSpin || isWin ? '58' : '68'}" rx="7" ry="4.5" fill="#FFFFFF" stroke="#5C3A21" stroke-width="2.5" transform="rotate(${isSpin || isWin ? '-35 28 58' : '15 32 68'})"/>
+                <ellipse cx="84" cy="63" rx="7" ry="4.5" fill="#FFFFFF" stroke="#5C3A21" stroke-width="2.5" transform="rotate(-25 84 63)"/>
+              </g>
             </g>
 
-            <!-- BUBU (Right - Cute White Panda) -->
-            <g transform="${isWin ? 'translate(-8, 0)' : ''}">
-              <!-- Ears -->
-              <circle cx="107" cy="24" r="8" fill="#3B2818" stroke="#5C3A21" stroke-width="2.8"/>
-              <circle cx="145" cy="24" r="8" fill="#3B2818" stroke="#5C3A21" stroke-width="2.8"/>
-              <!-- Chubby Body -->
-              <ellipse cx="126" cy="72" rx="22" ry="16" fill="#FFFFFF" stroke="#5C3A21" stroke-width="2.8"/>
-              <!-- Head -->
-              <ellipse cx="126" cy="46" rx="26" ry="22" fill="#FFFFFF" stroke="#5C3A21" stroke-width="3"/>
-              <!-- Cute Bow -->
-              <circle cx="143" cy="20" r="4" fill="#FF6B93" stroke="#5C3A21" stroke-width="2"/>
-              <!-- Nose -->
-              <ellipse cx="126" cy="49" rx="3" ry="2" fill="#5C3A21"/>
-              <!-- Cheeks -->
-              <ellipse cx="108" cy="51" rx="5" ry="3" fill="#FF85A2" opacity="0.85"/>
-              <ellipse cx="144" cy="51" rx="5" ry="3" fill="#FF85A2" opacity="0.85"/>
-              ${bubuEyes}
-              ${mouthBubu}
-              <!-- Arms -->
-              <ellipse cx="106" cy="65" rx="7" ry="4.5" fill="#FFFFFF" stroke="#5C3A21" stroke-width="2.5" transform="rotate(15 106 65)"/>
-              <ellipse cx="${isSpin || isWin ? '152' : '148'}" cy="${isSpin || isWin ? '58' : '68'}" rx="7" ry="4.5" fill="#FFFFFF" stroke="#5C3A21" stroke-width="2.5" transform="rotate(${isSpin || isWin ? '35 152 58' : '-15 148 68'})"/>
+            <!-- DUDU (Right - Brown Bear with dark inner ears & orange-yellow blush; leans in toward Bubu like the memes) -->
+            <g transform="${isWin ? 'translate(-8, 0) rotate(-4 126 60)' : 'rotate(-2.5 126 60)'}">
+              <!-- Round Ears with Dark Inner Ears -->
+              <circle cx="106" cy="21" r="8" fill="#C89B76" stroke="#5C3A21" stroke-width="2.8"/>
+              <circle cx="106" cy="21" r="5" fill="#4A2E1F"/>
+              <circle cx="146" cy="21" r="8" fill="#C89B76" stroke="#5C3A21" stroke-width="2.8"/>
+              <circle cx="146" cy="21" r="5" fill="#4A2E1F"/>
+              <!-- Chubby Caramel Body -->
+              <ellipse cx="126" cy="72" rx="22" ry="16" fill="#C89B76" stroke="#5C3A21" stroke-width="2.8"/>
+              <!-- Stubby Feet -->
+              <ellipse cx="119" cy="88" rx="5" ry="4" fill="#C89B76" stroke="#5C3A21" stroke-width="2"/>
+              <ellipse cx="133" cy="88" rx="5" ry="4" fill="#C89B76" stroke="#5C3A21" stroke-width="2"/>
+              <!-- Rounded Caramel Head (reference shape) -->
+              <path d="M 126 22 C 110 22 100 32 100 46 C 100 60 112 70 126 70 C 140 70 152 60 152 46 C 152 32 142 22 126 22 Z" fill="#C89B76" stroke="#5C3A21" stroke-width="3"/>
+              <!-- Orange-Yellow Blush -->
+              <ellipse cx="108" cy="51" rx="5" ry="3" fill="#F5BC55" opacity="0.95"/>
+              <ellipse cx="144" cy="51" rx="5" ry="3" fill="#F5BC55" opacity="0.95"/>
+              ${duduEyes}
+              ${mouthDudu}
+              <!-- Arms (inner paw reaches out to hold Bubu's paw) -->
+              <ellipse cx="96" cy="63" rx="7" ry="4.5" fill="#C89B76" stroke="#5C3A21" stroke-width="2.5" transform="rotate(25 96 63)"/>
+              <ellipse cx="${isSpin || isWin ? '152' : '148'}" cy="${isSpin || isWin ? '58' : '68'}" rx="7" ry="4.5" fill="#C89B76" stroke="#5C3A21" stroke-width="2.5" transform="rotate(${isSpin || isWin ? '35 152 58' : '-15 148 68'})"/>
             </g>
 
             <!-- Center Floating Heart / Sparkle -->
@@ -853,7 +868,7 @@
         {
           id: 'bubu',
           name: 'Sweet Bubu',
-          tag: 'Panda Bear',
+          tag: 'Panda (Bow Tie)',
           multiplier: 10,
           weight: 13,
           isWild: false,

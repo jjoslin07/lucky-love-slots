@@ -32,7 +32,7 @@ All payouts multiply your **Total Bet** when matching 3 symbols along any of the
 | Symbol | Name | Role / Type | 3-of-a-Kind Payout |
 | :--- | :--- | :--- | :--- |
 | 🐼💖🐻 | **Bubu & Dudu Hug** | `WILD` / Jackpot Symbol | **25x Total Bet** |
-| 🐼🎀 | **Sweet Bubu** | High Tier (Panda Bear) | **10x Total Bet** |
+| 🐼🎀 | **Sweet Bubu** | High Tier (Panda w/ Bow Tie) | **10x Total Bet** |
 | 🐻🍯 | **Cozy Dudu** | High Tier (Brown Bear) | **8x Total Bet** |
 | 🧋✨ | **Boba Milk Tea** | Mid Tier (Favorite Drink) | **5x Total Bet** |
 | 🍑🌸 | **Sweet Peach** | Mid Tier (Juicy Treat) | **3x Total Bet** |
