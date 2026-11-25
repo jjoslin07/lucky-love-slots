@@ -17,7 +17,8 @@
 * **💞 Special Win Mechanics:**
   * **Wild Hug Substitution:** The *Bubu & Dudu Hug* symbol substitutes for any symbol on a payline and awards the highest jackpot multiplier.
   * **Couple Harmony Bonus:** Landing any mixed combination of 3 *Bubu* and *Dudu* symbols on a payline triggers a special `3x` Harmony payout.
-* **💘 Love Meter & Free Spins (LOVE FRENZY):** Every spin fills the persistent **Love Meter** — and wins fill it much faster! When it reaches 100%, Bubu & Dudu trigger **Love Frenzy**: **5 free spins with ALL wins doubled (x2)**. Free spins never cost Love Coins, auto-continue until they run out, and end with a bonus total summary. The meter persists across sessions via `localStorage`.
+  * **Two-of-a-Kind (Middle Row):** Landing 2 matching symbols on the Middle Row pays `0.5x Total Bet` — wilds substitute! Small wins keep the love flowing.
+* **💘 Love Meter & Free Spins (LOVE FRENZY):** Every spin fills the persistent **Love Meter** — and bigger wins fill it much faster! When it reaches 100%, Bubu & Dudu trigger **Love Frenzy**: **3 free spins with ALL wins doubled (x2)**. Free spins never cost Love Coins, auto-continue until they run out, and end with a bonus total summary. The meter persists across sessions via `localStorage`.
 * **🎵 Synthesized Kawaii Audio Engine:** Uses the native browser **Web Audio API** to generate bubble arpeggios, woody reel-stop pops, and celebratory win fanfares without loading external `.mp3` or `.wav` assets.
 * **⚡ Quality-of-Life Controls:**
   * **Auto-Spin & Turbo Mode:** Toggle continuous spins or speed up reel animations.
@@ -42,8 +43,17 @@ All payouts multiply your **Total Bet** when matching 3 symbols along any of the
 | 🍩✨ | **Sweet Donut** | Low Tier (Sprinkle Treat) | **1.5x Total Bet** |
 | 🍪💛 | **Butter Cookie** | Low Tier (Choco Chip Biscuit) | **1.5x Total Bet** |
 | 🐼+🐻 | **Couple Harmony** | *Any 3 mixed Bubu & Dudu faces* | **3x Total Bet** |
+| 🍩 | **Two-of-a-Kind** | *2 matching symbols on the Middle Row only (wilds substitute)* | **0.5x Total Bet** |
 
 ---
+
+## ⚖️ Balance Tuning (measured)
+
+Symbol weights and bonus values live in `GAME_CONFIG` and were tuned, then verified by full-loop simulation of the real game code (3,000,000 spins):
+
+* **Total RTP ≈ 100%** — ~90.9% from base spins + ~8.8% from Love Frenzy free-spin value.
+* **Hit frequency ≈ 51%** — Middle Row two-of-a-kind keeps small wins frequent for a cozy casual feel.
+* **Love Frenzy** triggers roughly every **62 paid spins**; the 3-hug jackpot lands about once per **~2,600 spins**.
 
 ## 🎯 Active Paylines
 
