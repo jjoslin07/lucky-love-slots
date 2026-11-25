@@ -17,6 +17,7 @@
 * **💞 Special Win Mechanics:**
   * **Wild Hug Substitution:** The *Bubu & Dudu Hug* symbol substitutes for any symbol on a payline and awards the highest jackpot multiplier.
   * **Couple Harmony Bonus:** Landing any mixed combination of 3 *Bubu* and *Dudu* symbols on a payline triggers a special `3x` Harmony payout.
+* **💘 Love Meter & Free Spins (LOVE FRENZY):** Every spin fills the persistent **Love Meter** — and wins fill it much faster! When it reaches 100%, Bubu & Dudu trigger **Love Frenzy**: **5 free spins with ALL wins doubled (x2)**. Free spins never cost Love Coins, auto-continue until they run out, and end with a bonus total summary. The meter persists across sessions via `localStorage`.
 * **🎵 Synthesized Kawaii Audio Engine:** Uses the native browser **Web Audio API** to generate bubble arpeggios, woody reel-stop pops, and celebratory win fanfares without loading external `.mp3` or `.wav` assets.
 * **⚡ Quality-of-Life Controls:**
   * **Auto-Spin & Turbo Mode:** Toggle continuous spins or speed up reel animations.
@@ -38,6 +39,8 @@ All payouts multiply your **Total Bet** when matching 3 symbols along any of the
 | 🍑🌸 | **Sweet Peach** | Mid Tier (Juicy Treat) | **3x Total Bet** |
 | 🍰🍓 | **Strawberry Cake** | Low Tier (Shortcake Slice) | **2x Total Bet** |
 | 💌💕 | **Love Letter** | Low Tier (Heart Note) | **1.5x Total Bet** |
+| 🍩✨ | **Sweet Donut** | Low Tier (Sprinkle Treat) | **1.5x Total Bet** |
+| 🍪💛 | **Butter Cookie** | Low Tier (Choco Chip Biscuit) | **1.5x Total Bet** |
 | 🐼+🐻 | **Couple Harmony** | *Any 3 mixed Bubu & Dudu faces* | **3x Total Bet** |
 
 ---
@@ -61,7 +64,7 @@ Because the entire game is self-contained inside a single HTML file, no build to
    ```bash
    git clone https://github.com/jjoslin07/lucky-love-slots.git
    ```
-2. Navigate into the project folder and double-click `index.html` to open it in any modern web browser.
+2. Navigate into the project folder and double-click `bubu_dudu_lucky_love_slots.html` to open it in any modern web browser.
 
 ### Option 2: Local Development Server
 If you use VS Code, you can launch the game with the **Live Server** extension or run a quick Python server:

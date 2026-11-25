@@ -239,6 +239,25 @@
       }
     }
 
+    /* 💞 Love Meter & Free Spins (Love Frenzy) */
+    @keyframes meterPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .love-meter-almost-full #loveMeterFill {
+      animation: meterPulse 0.8s ease-in-out infinite;
+    }
+
+    @keyframes frenzyGlow {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(255, 107, 147, 0.9), 0 0 26px 8px rgba(255, 107, 147, 0.5); }
+      50% { box-shadow: 0 0 0 3px rgba(255, 107, 147, 0.9), 0 0 42px 16px rgba(255, 107, 147, 0.8); }
+    }
+
+    .reel-window.love-frenzy-active {
+      animation: frenzyGlow 1.1s ease-in-out infinite;
+    }
+
     /* Custom Scrollbar for Modal */
     ::-webkit-scrollbar {
       width: 8px;
@@ -341,7 +360,7 @@
         </div>
 
         <!-- 3x3 Slot Window -->
-        <div class="reel-window flex-1 rounded-2xl overflow-hidden relative">
+        <div id="reelWindow" class="reel-window flex-1 rounded-2xl overflow-hidden relative">
           <div class="grid grid-cols-3 divide-x-4 divide-[#5C3A21]">
             <!-- Reel 0 -->
             <div class="reel-column" id="reelCol0">
@@ -376,6 +395,17 @@
           <button data-line="1" class="payline-badge w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#FF6B93] text-white font-display text-xs border-2 border-[#5C3A21] shadow-[0_2px_0_#5C3A21] hover:scale-110 transition" title="Payline 1: Middle Row">1</button>
           <button data-line="3" class="payline-badge w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#34D399] text-white font-display text-xs border-2 border-[#5C3A21] shadow-[0_2px_0_#5C3A21] hover:scale-110 transition" title="Payline 3: Bottom Row">3</button>
           <button data-line="4" class="payline-badge w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#A78BFA] text-white font-display text-xs border-2 border-[#5C3A21] shadow-[0_2px_0_#5C3A21] hover:scale-110 transition" title="Payline 4: Top-Left to Bottom-Right Diagonal">4</button>
+        </div>
+      </div>
+
+      <!-- 💞 Love Meter: fills as you spin & win; at 100% triggers LOVE FRENZY free spins -->
+      <div id="loveMeterWrap" class="bg-[#FFFDF9] border-3 border-[#5C3A21] rounded-xl px-3 py-2 mb-3 shadow-inner">
+        <div class="flex items-center gap-2 sm:gap-3">
+          <span class="text-base sm:text-lg select-none" title="Love Meter">💞</span>
+          <div class="flex-1 h-4 sm:h-5 rounded-full bg-[#FFE4EC] border-2 border-[#5C3A21] overflow-hidden">
+            <div id="loveMeterFill" class="h-full rounded-full transition-all duration-700 ease-out" style="width:0%; background:linear-gradient(90deg,#FFB6C9 0%,#FF6B93 100%)"></div>
+          </div>
+          <span id="loveMeterLabel" class="font-display text-xs sm:text-sm font-bold text-[#E85D82] min-w-[52px] text-right">0%</span>
         </div>
       </div>
 
@@ -473,6 +503,9 @@
           </p>
           <p class="leading-relaxed mt-1.5">
             💞 <strong>Bubu &amp; Dudu Hug (WILD):</strong> Substitutes for ANY symbol to complete winning lines! Plus, landing any combination of 3 <strong>Bubu</strong> &amp; <strong>Dudu</strong> faces on a payline awards a sweet <strong>Couple Harmony 3x Bonus</strong>!
+          </p>
+          <p class="leading-relaxed mt-1.5">
+            💘 <strong>Love Meter &amp; Free Spins:</strong> Every spin fills the Love Meter a little — and wins fill it much faster! When it reaches 100%, Bubu &amp; Dudu trigger <strong>LOVE FRENZY</strong>: <strong>5 free spins with ALL wins doubled (x2)</strong>. Free spins never cost Love Coins, so you can't get stuck!
           </p>
         </div>
 
@@ -726,6 +759,48 @@
           <circle cx="26" cy="38" r="2.5" fill="#FFD166"/>
           <circle cx="74" cy="38" r="2.5" fill="#FFD166"/>
         </svg>
+      `,
+
+      // 8. Sweet Donut (Low Tier Treat)
+      donut: `
+        <svg viewBox="0 0 100 100" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-xs">
+          <!-- Dough Ring -->
+          <circle cx="50" cy="54" r="33" fill="#E8A765" stroke="#5C3A21" stroke-width="3.5"/>
+          <!-- Pink Frosting with Wavy Edge -->
+          <path d="M19 50 C19 31 33 21 50 21 C67 21 81 31 81 50 C81 56 74 59 69 54 C65 50 60 50 56 54 C52 58 46 58 42 54 C38 50 33 50 29 54 C25 58 19 56 19 50 Z" fill="#FFB6C9" stroke="#5C3A21" stroke-width="3"/>
+          <!-- Center Hole -->
+          <circle cx="50" cy="54" r="9.5" fill="#FFF5E9" stroke="#5C3A21" stroke-width="3"/>
+          <!-- Colorful Sprinkles -->
+          <rect x="30" y="30" width="7" height="3" rx="1.5" fill="#FFD166" transform="rotate(-24 33.5 31.5)"/>
+          <rect x="58" y="27" width="7" height="3" rx="1.5" fill="#6EE7B7" transform="rotate(18 61.5 28.5)"/>
+          <rect x="44" y="38" width="7" height="3" rx="1.5" fill="#A78BFA" transform="rotate(-10 47.5 39.5)"/>
+          <rect x="66" y="42" width="7" height="3" rx="1.5" fill="#FFFFFF" transform="rotate(30 69.5 43.5)"/>
+          <!-- Kawaii Face on the Dough -->
+          <circle cx="38" cy="70" r="2.6" fill="#5C3A21"/>
+          <circle cx="62" cy="70" r="2.6" fill="#5C3A21"/>
+          <path d="M47 73 Q50 76 53 73" fill="none" stroke="#5C3A21" stroke-width="2.2" stroke-linecap="round"/>
+          <ellipse cx="31" cy="73" rx="3.2" ry="2" fill="#FF85A2"/>
+          <ellipse cx="69" cy="73" rx="3.2" ry="2" fill="#FF85A2"/>
+        </svg>
+      `,
+
+      // 9. Butter Cookie (Low Tier Treat)
+      cookie: `
+        <svg viewBox="0 0 100 100" class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-xs">
+          <!-- Golden Cookie Body -->
+          <circle cx="50" cy="54" r="33" fill="#E8B36A" stroke="#5C3A21" stroke-width="3.5"/>
+          <!-- Chocolate Chips in the Corners -->
+          <circle cx="30" cy="38" r="4" fill="#5C3A21"/>
+          <circle cx="69" cy="34" r="3.5" fill="#5C3A21"/>
+          <circle cx="73" cy="66" r="4" fill="#5C3A21"/>
+          <circle cx="28" cy="68" r="3.5" fill="#5C3A21"/>
+          <!-- Kawaii Face -->
+          <circle cx="42" cy="50" r="3" fill="#5C3A21"/>
+          <circle cx="58" cy="50" r="3" fill="#5C3A21"/>
+          <path d="M46 57 Q50 61 54 57" fill="none" stroke="#5C3A21" stroke-width="2.4" stroke-linecap="round"/>
+          <ellipse cx="34" cy="56" rx="3.5" ry="2.2" fill="#FF85A2"/>
+          <ellipse cx="66" cy="56" rx="3.5" ry="2.2" fill="#FF85A2"/>
+        </svg>
       `
     };
 
@@ -854,14 +929,21 @@
       betOptions: [10, 25, 50, 100],
       defaultBetIndex: 0,
 
-      // 7 Kawaii Symbols with weights & 3-of-a-kind Total Bet Multipliers
+      // 💞 Love Meter & Free Spins (Love Frenzy) Bonus Configuration
+      loveMeterMax: 100,          // meter capacity
+      loveMeterBaseGain: 4,       // love gained per spin (regardless of outcome)
+      loveMeterWinGainCap: 25,    // max extra love from a single win
+      freeSpinCount: 5,           // free spins awarded when the meter fills
+      freeSpinWinMultiplier: 2,   // all wins doubled during Love Frenzy
+
+      // 9 Kawaii Symbols with weights & 3-of-a-kind Total Bet Multipliers
       symbols: [
         {
           id: 'hug',
           name: 'Bubu & Dudu Hug',
           tag: 'WILD / JACKPOT',
           multiplier: 25,
-          weight: 6,
+          weight: 5,
           isWild: true,
           bg: '#FFF0F5'
         },
@@ -870,7 +952,7 @@
           name: 'Sweet Bubu',
           tag: 'Panda (Bow Tie)',
           multiplier: 10,
-          weight: 13,
+          weight: 12,
           isWild: false,
           bg: '#FFF5F8'
         },
@@ -879,7 +961,7 @@
           name: 'Cozy Dudu',
           tag: 'Brown Bear',
           multiplier: 8,
-          weight: 14,
+          weight: 13,
           isWild: false,
           bg: '#FFF8F0'
         },
@@ -888,7 +970,7 @@
           name: 'Boba Milk Tea',
           tag: 'Favorite Drink',
           multiplier: 5,
-          weight: 18,
+          weight: 16,
           isWild: false,
           bg: '#FDF6EC'
         },
@@ -897,7 +979,7 @@
           name: 'Sweet Peach',
           tag: 'Juicy Treat',
           multiplier: 3,
-          weight: 21,
+          weight: 19,
           isWild: false,
           bg: '#FFF0F3'
         },
@@ -906,7 +988,7 @@
           name: 'Strawberry Cake',
           tag: 'Shortcake Slice',
           multiplier: 2,
-          weight: 24,
+          weight: 20,
           isWild: false,
           bg: '#FFFBEB'
         },
@@ -915,9 +997,27 @@
           name: 'Love Letter',
           tag: 'Heart Note',
           multiplier: 1.5,
-          weight: 26,
+          weight: 22,
           isWild: false,
           bg: '#F8FAFC'
+        },
+        {
+          id: 'donut',
+          name: 'Sweet Donut',
+          tag: 'Sprinkle Treat',
+          multiplier: 1.5,
+          weight: 21,
+          isWild: false,
+          bg: '#FFF5E9'
+        },
+        {
+          id: 'cookie',
+          name: 'Butter Cookie',
+          tag: 'Choco Chip Biscuit',
+          multiplier: 1.5,
+          weight: 20,
+          isWild: false,
+          bg: '#FFFBEF'
         }
       ],
 
@@ -1136,6 +1236,17 @@
           ? savedCoins
           : GAME_CONFIG.startingBalance;
 
+        // 💞 Love Meter (persistent progression toward the Free Spins bonus)
+        const savedLove = parseInt(localStorage.getItem('bubuDuduLove'), 10);
+        this.loveMeter = Number.isFinite(savedLove)
+          ? Math.min(GAME_CONFIG.loveMeterMax, Math.max(0, savedLove))
+          : 0;
+
+        // Love Frenzy free spins state
+        this.freeSpinsRemaining = 0;
+        this.bonusTotalWon = 0;
+        this.wasFreeSpin = false;
+
         this.betIndex = GAME_CONFIG.defaultBetIndex;
         this.lastWin = 0;
         this.isSpinning = false;
@@ -1155,6 +1266,7 @@
         this.renderMascot('idle', 'Cozy Time 💕', 'Tap SPIN or press Spacebar for sweet treats with Bubu & Dudu!');
         this.renderInitialReels();
         this.updateStatsUI();
+        this.updateLoveMeterUI();
         this.bindEvents();
       }
 
@@ -1204,6 +1316,12 @@
         this.soundIcon = document.getElementById('soundIcon');
         this.soundLabel = document.getElementById('soundLabel');
         this.particleLayer = document.getElementById('particleLayer');
+
+        // 💞 Love Meter & Free Spins UI
+        this.loveMeterWrap = document.getElementById('loveMeterWrap');
+        this.loveMeterFill = document.getElementById('loveMeterFill');
+        this.loveMeterLabel = document.getElementById('loveMeterLabel');
+        this.reelWindow = document.getElementById('reelWindow');
       }
 
       populatePaytableModal() {
@@ -1260,7 +1378,7 @@
 
       updateStatsUI() {
         this.balanceDisplay.textContent = this.balance.toLocaleString();
-        this.betDisplay.textContent = this.currentBet;
+        this.betDisplay.textContent = (this.freeSpinsRemaining > 0 || this.wasFreeSpin) ? 'FREE' : this.currentBet;
         this.lastWinDisplay.textContent = this.lastWin.toLocaleString();
 
         localStorage.setItem('bubuDuduCoins', this.balance);
@@ -1286,8 +1404,10 @@
       async spin() {
         if (this.isSpinning) return;
 
-        // Check if player has enough Love Coins
-        if (this.balance < this.currentBet) {
+        const consumingFree = this.freeSpinsRemaining > 0;
+
+        // Check if player has enough Love Coins (free spins never need a bet!)
+        if (!consumingFree && this.balance < this.currentBet) {
           this.audio.playBoop();
           this.renderMascot(
             'miss',
@@ -1303,8 +1423,14 @@
         this.clearPaylineOverlay();
         this.setControlsDisabled(true);
 
-        // Deduct bet
-        this.balance -= this.currentBet;
+        // Consume a free spin or deduct the regular bet
+        if (consumingFree) {
+          this.freeSpinsRemaining--;
+          this.wasFreeSpin = true;
+        } else {
+          this.wasFreeSpin = false;
+          this.balance -= this.currentBet;
+        }
         this.updateStatsUI();
 
         this.audio.playSpinStart();
@@ -1375,13 +1501,20 @@
       }
 
       evaluateSpinOutcome() {
-        const result = PaylineEvaluator.evaluate(this.currentGrid, this.currentBet);
+        let result = PaylineEvaluator.evaluate(this.currentGrid, this.currentBet);
+
+        // 💘 Love Frenzy: every win pays DOUBLE during free spins
+        if (this.wasFreeSpin && result.totalWin > 0) {
+          result.totalWin *= GAME_CONFIG.freeSpinWinMultiplier;
+          result.winningLines.forEach(w => { w.payout *= GAME_CONFIG.freeSpinWinMultiplier; });
+        }
 
         if (result.totalWin > 0) {
           const isBigWin = result.totalWin >= this.currentBet * 8;
           this.audio.playWin(isBigWin);
 
           this.balance += result.totalWin;
+          if (this.wasFreeSpin) this.bonusTotalWon += result.totalWin;
           this.animateCoinCountUp(result.totalWin);
           this.updateStatsUI();
 
@@ -1423,8 +1556,40 @@
           this.winTickerText.textContent = '💫 No winning line this spin — try another spin!';
         }
 
+        // 💞 Fill the Love Meter from this spin (base gain + win bonus; frozen during free spins)
+        if (!this.wasFreeSpin) {
+          let loveGain = GAME_CONFIG.loveMeterBaseGain;
+          if (result.totalWin > 0) {
+            const winMult = result.totalWin / this.currentBet;
+            loveGain += Math.min(GAME_CONFIG.loveMeterWinGainCap, Math.floor(winMult * 2));
+          }
+          this.addLove(loveGain);
+        }
+
         this.isSpinning = false;
         this.setControlsDisabled(false);
+
+        // 💘 If the meter just filled, kick off the first free spin automatically
+        if (!this.wasFreeSpin && this.freeSpinsRemaining > 0) {
+          this.autoSpinTimer = setTimeout(() => {
+            if (!this.isSpinning) this.spin();
+          }, this.turboMode ? 700 : 1600);
+          return;
+        }
+
+        // 💘 Love Frenzy: bonus spins auto-continue until they run out
+        if (this.wasFreeSpin) {
+          if (this.freeSpinsRemaining > 0) {
+            const remaining = this.freeSpinsRemaining;
+            this.winTickerText.textContent += ` 💘 ${remaining} free spin${remaining === 1 ? '' : 's'} left — wins pay x2!`;
+            this.autoSpinTimer = setTimeout(() => {
+              if (!this.isSpinning) this.spin();
+            }, this.turboMode ? 700 : 1400);
+          } else {
+            this.endLoveFrenzy();
+          }
+          return;
+        }
 
         // Schedule next spin if Auto Spin is enabled
         if (this.autoSpinActive) {
@@ -1434,6 +1599,63 @@
             }
           }, this.turboMode ? 550 : 1100);
         }
+      }
+
+      updateLoveMeterUI() {
+        const pct = Math.round((this.loveMeter / GAME_CONFIG.loveMeterMax) * 100);
+        if (this.freeSpinsRemaining > 0 || this.wasFreeSpin) {
+          // During Love Frenzy the meter shows remaining bonus spins
+          this.loveMeterFill.style.width = '100%';
+          this.loveMeterLabel.textContent = `💘 ${this.freeSpinsRemaining} left`;
+        } else {
+          this.loveMeterFill.style.width = `${pct}%`;
+          this.loveMeterLabel.textContent = `${pct}%`;
+        }
+        if (pct >= 80 && this.freeSpinsRemaining === 0) {
+          this.loveMeterWrap.classList.add('love-meter-almost-full');
+        } else {
+          this.loveMeterWrap.classList.remove('love-meter-almost-full');
+        }
+      }
+
+      addLove(amount) {
+        if (this.wasFreeSpin || this.freeSpinsRemaining > 0) return; // meter frozen during the bonus
+        this.loveMeter = Math.min(GAME_CONFIG.loveMeterMax, this.loveMeter + amount);
+        localStorage.setItem('bubuDuduLove', String(this.loveMeter));
+        this.updateLoveMeterUI();
+        if (this.loveMeter >= GAME_CONFIG.loveMeterMax) {
+          this.startLoveFrenzy();
+        }
+      }
+
+      startLoveFrenzy() {
+        this.loveMeter = 0;
+        localStorage.setItem('bubuDuduLove', '0');
+        this.freeSpinsRemaining = GAME_CONFIG.freeSpinCount;
+        this.bonusTotalWon = 0;
+        this.audio.playWin(true);
+        this.reelWindow.classList.add('love-frenzy-active');
+        this.spawnCelebrationParticles(30);
+        this.renderMascot(
+          'jackpot',
+          'LOVE FRENZY!! 💘',
+          `The Love Meter is FULL! Bubu & Dudu are gifting you ${GAME_CONFIG.freeSpinCount} FREE SPINS — every win pays DOUBLE!`
+        );
+        this.winTickerText.textContent = `💘 LOVE FRENZY STARTED! ${GAME_CONFIG.freeSpinCount} free spins with x2 wins incoming...`;
+        this.updateLoveMeterUI();
+      }
+
+      endLoveFrenzy() {
+        this.wasFreeSpin = false;
+        this.reelWindow.classList.remove('love-frenzy-active');
+        this.updateStatsUI();
+        this.renderMascot(
+          'jackpot',
+          'Bonus Complete! 🏆',
+          `Love Frenzy over! You won ${this.bonusTotalWon.toLocaleString()} Love Coins during your free spins!! 💖`
+        );
+        this.winTickerText.textContent = `🏆 Love Frenzy complete — bonus total: +${this.bonusTotalWon.toLocaleString()} Love Coins!`;
+        this.updateLoveMeterUI();
       }
 
       animateCoinCountUp(targetWin) {
