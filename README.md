@@ -5,13 +5,13 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Web Audio API](https://img.shields.io/badge/Web_Audio_API-FF6B93?style=for-the-badge)
 
-**Bubu & Dudu Lucky Love Slots** is a cozy, kawaii-themed 3x3 slot machine web game built entirely with vanilla JavaScript, HTML5, and CSS3. Designed as a zero-dependency, single-file application, it features custom inline SVG illustrations, a procedural Web Audio API sound synthesizer, and an interactive mascot stage where Bubu and Dudu dynamically react to every spin, win, and head pat!
+**Bubu & Dudu Lucky Love Slots** is a cozy, kawaii-themed 3x3 slot machine web game built entirely with vanilla JavaScript, HTML5, and CSS3. Designed as a zero-dependency, single-file application, it features 9 hand-crafted slot symbols, a procedural Web Audio API sound synthesizer, and an interactive mascot stage where Bubu and Dudu dynamically react to every spin, win, and head pat!
 
 ---
 
 ## ✨ Key Features
 
-* **🎨 100% Custom Inline SVG Artwork:** Zero external image files required. All 7 slot symbols and the multi-pose Bubu & Dudu mascot stage are hand-crafted with scalable vector graphics.
+* **🎨 100% Custom Inline SVG Artwork:** Zero external image files required. All 9 slot symbols and the multi-pose Bubu & Dudu mascot stage are hand-crafted with scalable vector graphics.
 * **🎭 Interactive Mascot Stage:** Bubu and Dudu change facial expressions, animations, and dialogue bubbles in real time based on game state (`idle`, `spinning`, `win`, `jackpot`, `miss`, and `refill`). Click or tap the bears directly to pet them!
 * **🎰 3x3 Grid & 5 Active Paylines:** Evaluates matches across the Top Row, Middle Row, Bottom Row, and both Diagonals. Hover or tap the numbered badges (`1`–`5`) beside the reels to preview payline paths.
 * **💞 Special Win Mechanics:**
