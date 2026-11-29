@@ -5,7 +5,7 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Web Audio API](https://img.shields.io/badge/Web_Audio_API-FF6B93?style=for-the-badge)
 
-**Bubu & Dudu Lucky Love Slots** is a cozy, kawaii-themed 3x3 slot machine web game built entirely with vanilla JavaScript, HTML5, and CSS3. Designed as a zero-dependency, single-file application, it features 9 hand-crafted slot symbols, a procedural Web Audio API sound synthesizer, and an interactive mascot stage where Bubu and Dudu dynamically react to every spin, win, and head pat!
+**Bubu & Dudu Lucky Love Slots** is a cozy, kawaii-themed 5x3 slot machine web game built entirely with vanilla JavaScript, HTML5, and CSS3. Designed as a zero-dependency, single-file application, it features 9 hand-crafted slot symbols across **10 paylines**, a **progressive MEGA LOVE Jackpot**, a scatter-triggered **Treat Pick bonus round** that awards free spins, a persistent **Love Meter** progression system with Love Frenzy free spins, a procedural Web Audio API sound synthesizer, and an interactive mascot stage where Bubu and Dudu dynamically react to every spin, win, and head pat!
 
 ---
 
@@ -13,12 +13,13 @@
 
 * **🎨 100% Custom Inline SVG Artwork:** Zero external image files required. All 9 slot symbols and the multi-pose Bubu & Dudu mascot stage are hand-crafted with scalable vector graphics.
 * **🎭 Interactive Mascot Stage:** Bubu and Dudu change facial expressions, animations, and dialogue bubbles in real time based on game state (`idle`, `spinning`, `win`, `jackpot`, `miss`, and `refill`). Click or tap the bears directly to pet them!
-* **🎰 3x3 Grid & 5 Active Paylines:** Evaluates matches across the Top Row, Middle Row, Bottom Row, and both Diagonals. Hover or tap the numbered badges (`1`–`5`) beside the reels to preview payline paths.
+* **🎰 5x3 Grid & 10 Active Paylines:** Classic left-to-right matching across the Top/Middle/Bottom rows plus V Smile, ^ Frown, Zigzag A/B, Step Down/Up, and Center Wave patterns. Wilds substitute and extend runs. Hover or tap the numbered badges (`1`–`10`) beside the reels to preview payline paths.
+* **💎 Progressive MEGA LOVE Jackpot:** The *Bubu & Dudu Hug* symbol is a pure wild — landing **5 Hugs on any payline** wins the entire progressive pot. The pot starts at `1,000` coins and grows by **2% of every paid bet**, persists across sessions via `localStorage`, resets to base after a win, and pays **double during free spins**.
+* **🍬 Treat Pick Bonus Round (Scatter):** The *Love Letter* is the scatter — landing **3+ anywhere on the grid** opens the Treat Pick round: choose 3 of 6 hidden treats for prizes of **free spins** or instant coin bonuses. Free spins won here auto-play with all wins doubled.
 * **💞 Special Win Mechanics:**
-  * **Wild Hug Substitution:** The *Bubu & Dudu Hug* symbol substitutes for any symbol on a payline and awards the highest jackpot multiplier.
-  * **Couple Harmony Bonus:** Landing any mixed combination of 3 *Bubu* and *Dudu* symbols on a payline triggers a special `3x` Harmony payout.
-  * **Two-of-a-Kind (Middle Row):** Landing 2 matching symbols on the Middle Row pays `0.5x Total Bet` — wilds substitute! Small wins keep the love flowing.
-* **💘 Love Meter & Free Spins (LOVE FRENZY):** Every spin fills the persistent **Love Meter** — and bigger wins fill it much faster! When it reaches 100%, Bubu & Dudu trigger **Love Frenzy**: **3 free spins with ALL wins doubled (x2)**. Free spins never cost Love Coins, auto-continue until they run out, and end with a bonus total summary. The meter persists across sessions via `localStorage`.
+  * **Wild Hug Substitution:** The *Bubu & Dudu Hug* symbol substitutes for any symbol on a payline (no self-payouts — its only prize is the MEGA LOVE Jackpot).
+  * **Couple Harmony Bonus:** A payline made up **entirely of Bubu & Dudu faces** (both bears present, no wilds) pays a rare `5x Total Bet`.
+* **💘 Love Meter & Free Spins (LOVE FRENZY):** Every spin fills the persistent **Love Meter** — and bigger wins fill it much faster! When it reaches 100%, Bubu & Dudu trigger **Love Frenzy**: **2 free spins with ALL wins doubled (x2)**. Free spins never cost Love Coins, auto-continue until they run out, and end with a bonus total summary. The meter persists across sessions via `localStorage`.
 * **🎵 Synthesized Kawaii Audio Engine:** Uses the native browser **Web Audio API** to generate bubble arpeggios, woody reel-stop pops, and celebratory win fanfares without loading external `.mp3` or `.wav` assets.
 * **⚡ Quality-of-Life Controls:**
   * **Auto-Spin & Turbo Mode:** Toggle continuous spins or speed up reel animations.
@@ -29,39 +30,47 @@
 
 ## 🍰 Symbol Paytable & Multipliers
 
-All payouts multiply your **Total Bet** when matching 3 symbols along any of the 5 active paylines:
+Matches are evaluated **left-to-right** along each of the 10 paylines; wild Hugs substitute for any symbol and extend runs. Payouts multiply your **Total Bet**:
 
-| Symbol | Name | Role / Type | 3-of-a-Kind Payout |
-| :--- | :--- | :--- | :--- |
-| 🐼💖🐻 | **Bubu & Dudu Hug** | `WILD` / Jackpot Symbol | **25x Total Bet** |
-| 🐼🎀 | **Sweet Bubu** | High Tier (Panda w/ Bow Tie) | **10x Total Bet** |
-| 🐻🍯 | **Cozy Dudu** | High Tier (Brown Bear) | **8x Total Bet** |
-| 🧋✨ | **Boba Milk Tea** | Mid Tier (Favorite Drink) | **5x Total Bet** |
-| 🍑🌸 | **Sweet Peach** | Mid Tier (Juicy Treat) | **3x Total Bet** |
-| 🍰🍓 | **Strawberry Cake** | Low Tier (Shortcake Slice) | **2x Total Bet** |
-| 💌💕 | **Love Letter** | Low Tier (Heart Note) | **1.5x Total Bet** |
-| 🍩✨ | **Sweet Donut** | Low Tier (Sprinkle Treat) | **1.5x Total Bet** |
-| 🍪💛 | **Butter Cookie** | Low Tier (Choco Chip Biscuit) | **1.5x Total Bet** |
-| 🐼+🐻 | **Couple Harmony** | *Any 3 mixed Bubu & Dudu faces* | **3x Total Bet** |
-| 🍩 | **Two-of-a-Kind** | *2 matching symbols on the Middle Row only (wilds substitute)* | **0.5x Total Bet** |
+| Symbol | Name | Role / Type | 3x | 4x | 5x |
+| :--- | :--- | :--- | ---: | ---: | ---: |
+| 🐼💖🐻 | **Bubu & Dudu Hug** | `WILD` / Jackpot Symbol | — | — | 💎 **MEGA LOVE JACKPOT** (progressive pot) |
+| 🐼🎀 | **Sweet Bubu** | High Tier (Panda w/ Bow Tie) | 4x | 8x | 20x |
+| 🐻🍯 | **Cozy Dudu** | High Tier (Brown Bear) | 2.5x | 6x | 15x |
+| 🧋✨ | **Boba Milk Tea** | Mid Tier (Favorite Drink) | 1.5x | 4x | 10x |
+| 🍑🌸 | **Sweet Peach** | Mid Tier (Juicy Treat) | 1x | 3x | 8x |
+| 🍰🍓 | **Strawberry Cake** | Low Tier (Shortcake Slice) | 1x | 2x | 5x |
+| 💌💕 | **Love Letter** | `SCATTER` — no line payouts | 3+ anywhere → 🍬 Treat Pick bonus round |
+| 🍩✨ | **Sweet Donut** | Low Tier (Sprinkle Treat) | 1x | 2x | 5x |
+| 🍪💛 | **Butter Cookie** | Low Tier (Choco Chip Biscuit) | 1x | 2x | 5x |
+
+* **🐼+🐻 Couple Harmony:** A payline consisting *entirely* of Bubu & Dudu faces (both bears present, no wilds) pays a rare **5x Total Bet** on top of any line win.
+* **💎 MEGA LOVE Jackpot:** 5 Hugs on any payline wins the full progressive pot (starts at `1,000`, +2% of every paid bet; doubled during free spins).
 
 ---
 
 ## ⚖️ Balance Tuning (measured)
 
-Symbol weights and bonus values live in `GAME_CONFIG` and were tuned, then verified by full-loop simulation of the real game code (3,000,000 spins):
+Symbol weights and bonus values live in `GAME_CONFIG` and were tuned, then verified two ways: a full-loop Monte-Carlo simulation of the complete game state machine (love meter, free-spin queues, scatter bonus, progressive pot) **and** a headless-Chrome harness that drives the real `WeightedRNG` + `PaylineEvaluator` code directly:
 
-* **Total RTP ≈ 100%** — ~90.9% from base spins + ~8.8% from Love Frenzy free-spin value.
-* **Hit frequency ≈ 51%** — Middle Row two-of-a-kind keeps small wins frequent for a cozy casual feel.
-* **Love Frenzy** triggers roughly every **62 paid spins**; the 3-hug jackpot lands about once per **~2,600 spins**.
+* **Total RTP ≈ 99.6%** — ~86.4% from base line/harmony wins, ~2.0% returned via the progressive jackpot (it pays back its own 2% funding), ~2.2% from Treat Pick coin prizes, and ~9.0% from free-spin wins (Love Frenzy + bonus-round spins).
+* **Hit frequency ≈ 28.6%** on paid spins — a deliberate trade-off for the richer 5-reel feature set; wins are smaller but jackpots, harmony lines, and two independent free-spin sources keep the session exciting.
+* **Love Frenzy** triggers roughly every **57 paid spins**; the **Treat Pick** bonus lands about once per **~180 spins**; the MEGA LOVE Jackpot is a true long-shot at ~once per **400,000 spins**, which is why it's progressive.
 
 ## 🎯 Active Paylines
 
-1. **Payline 1 (Pink):** Middle Horizontal Row
-2. **Payline 2 (Blue):** Top Horizontal Row
-3. **Payline 3 (Green):** Bottom Horizontal Row
-4. **Payline 4 (Purple):** Top-Left to Bottom-Right Diagonal
-5. **Payline 5 (Gold):** Bottom-Left to Top-Right Diagonal
+10 paylines across the 5x3 grid (rows per reel, left → right):
+
+1. **Middle Row** `[1,1,1,1,1]`
+2. **Top Row** `[0,0,0,0,0]`
+3. **Bottom Row** `[2,2,2,2,2]`
+4. **V Smile** `[0,1,2,1,0]`
+5. **^ Frown** `[2,1,0,1,2]`
+6. **Zigzag A** `[0,1,0,1,0]`
+7. **Zigzag B** `[2,1,2,1,2]`
+8. **Step Down** `[0,0,1,2,2]`
+9. **Step Up** `[2,2,1,0,0]`
+10. **Center Wave** `[1,0,1,2,1]`
 
 ---
 
@@ -90,7 +99,7 @@ Then open `http://localhost:8000` in your browser.
 
 * **Spin Reels:** Click the **SPIN!** button or press the `Spacebar` key.
 * **Adjust Bet:** Use the `-` / `+` buttons or click the quick-bet pills (`10`, `25`, `50`, `100`).
-* **Preview Paylines:** Hover over or click the numbered badges (`1`–`5`) on either side of the slot cabinet.
+* **Preview Paylines:** Hover over or click the numbered badges (`1`–`10`) on either side of the slot cabinet.
 * **Pet Bubu & Dudu:** Click the mascot stage above the reels while idle to trigger a cute animation and floating heart particles.
 * **Toggle Fast Spin:** Click the **⚡ Normal / Turbo ON** button in the top bar.
 * **Mute/Unmute Audio:** Click the **🔊 SFX On / Muted** button in the top bar.
@@ -103,8 +112,8 @@ Then open `http://localhost:8000` in your browser.
 * **Tailwind CSS (CDN):** Utility-first layout and responsive grid alignment.
 * **Vanilla JavaScript (ES6+):**
   * `SVG_ART` & `MascotRenderer`: Modular vector graphics dictionary and state-driven mascot pose generator.
-  * `WeightedRNG`: Weighted probability engine governing symbol frequency and Return-to-Player (RTP) balance.
-  * `PaylineEvaluator`: Matrix evaluator supporting Wild substitutions and multi-line simultaneous payouts.
+  * `WeightedRNG`: Weighted probability engine generating the 5x3 outcome grid; governs symbol frequency and RTP balance.
+  * `PaylineEvaluator`: Left-to-right matrix evaluator with wild substitution, Couple Harmony detection, scatter counting, and progressive-jackpot line detection.
   * `AudioSynthesizer`: Oscillator-based sound generator built on `window.AudioContext`.
 
 ---
