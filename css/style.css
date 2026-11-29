@@ -1,0 +1,313 @@
+/* ============================================================
+   Bubu & Dudu Lucky Love Slots - custom styles
+   Tailwind utilities are loaded from CDN in the HTML head.
+   ============================================================ */
+
+:root {
+  --cream-bg: #FFF9F5;
+  --pink-soft: #FFE4EC;
+  --pink-accent: #FF85A2;
+  --pink-deep: #E85D82;
+  --mocha-dark: #5C3A21;
+  --mocha-mid: #8B5A36;
+  --caramel-light: #F5DEC9;
+  --gold-warm: #FFD166;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  font-family: 'Quicksand', sans-serif;
+  background-color: var(--cream-bg);
+  background-image:
+    radial-gradient(#FFC8D8 1.5px, transparent 1.5px),
+    radial-gradient(#FFE3EC 1.5px, #FFF9F5 1.5px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+  color: var(--mocha-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Fredoka', sans-serif;
+}
+
+/* Kawaii 3D tactile cabinet & button styling */
+.cabinet-shell {
+  background: linear-gradient(180deg, #FFF2F6 0%, #FFE4EC 100%);
+  border: 4px solid var(--mocha-dark);
+  box-shadow:
+    0 12px 0 var(--mocha-dark),
+    0 20px 35px rgba(92, 58, 33, 0.22),
+    inset 0 4px 0 #FFFFFF;
+}
+
+.reel-window {
+  background: #FFFDFB;
+  border: 4px solid var(--mocha-dark);
+  box-shadow:
+    inset 0 6px 14px rgba(92, 58, 33, 0.14),
+    0 4px 0 #FFFFFF;
+}
+
+/* Individual Reel viewport */
+.reel-column {
+  position: relative;
+  height: 300px; /* 3 rows x 100px */
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    rgba(245, 222, 201, 0.35) 0%,
+    rgba(255, 253, 251, 0) 15%,
+    rgba(255, 253, 251, 0) 85%,
+    rgba(245, 222, 201, 0.35) 100%
+  );
+}
+
+@media (max-width: 640px) {
+  .reel-column {
+    height: 246px; /* 3 rows x 82px on compact mobile */
+  }
+}
+
+.reel-strip {
+  will-change: transform;
+  display: flex;
+  flex-direction: column;
+}
+
+.symbol-cell {
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  position: relative;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (max-width: 640px) {
+  .symbol-cell {
+    height: 82px;
+    padding: 5px;
+  }
+}
+
+.symbol-card {
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border: 2.5px solid transparent;
+  transition: all 0.25s ease;
+}
+
+/* Winning cell highlight */
+.symbol-card.winning-cell {
+  background: radial-gradient(circle, #FFF9DB 0%, #FFE08A 100%);
+  border-color: var(--mocha-dark);
+  box-shadow: 0 4px 0 var(--mocha-dark), 0 0 18px rgba(255, 180, 50, 0.75);
+  animation: winPulse 0.75s ease-in-out infinite alternate;
+  z-index: 5;
+}
+
+@keyframes winPulse {
+  0% { transform: scale(0.96) rotate(-2deg); }
+  100% { transform: scale(1.06) rotate(2deg); }
+}
+
+/* Kawaii Buttons */
+.btn-kawaii {
+  border: 3px solid var(--mocha-dark);
+  box-shadow: 0 5px 0 var(--mocha-dark);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+  position: relative;
+  top: 0;
+}
+
+.btn-kawaii:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--mocha-dark);
+}
+
+.btn-kawaii:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--mocha-dark);
+}
+
+.btn-kawaii:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-spin {
+  background: linear-gradient(180deg, #FF9BB5 0%, #FF6B93 100%);
+  color: #FFFFFF;
+  text-shadow: 0 2px 0 var(--mocha-dark);
+}
+
+.btn-spin:hover:not(:disabled) {
+  background: linear-gradient(180deg, #FFA9C0 0%, #FF789D 100%);
+}
+
+/* Mascot Stage Animations */
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes cheerBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-9px) scale(1.04, 0.96); }
+}
+
+@keyframes celebrateWiggle {
+  0%, 100% { transform: rotate(-4deg) translateY(-4px) scale(1.05); }
+  50% { transform: rotate(4deg) translateY(-10px) scale(1.08); }
+}
+
+@keyframes poutSway {
+  0%, 100% { transform: translateY(2px) rotate(-1.5deg); }
+  50% { transform: translateY(4px) rotate(1.5deg); }
+}
+
+.mascot-idle {
+  animation: floatBob 2.8s ease-in-out infinite;
+}
+
+.mascot-spinning {
+  animation: cheerBounce 0.38s ease-in-out infinite;
+}
+
+.mascot-win {
+  animation: celebrateWiggle 0.55s ease-in-out infinite;
+}
+
+.mascot-miss {
+  animation: poutSway 2.2s ease-in-out infinite;
+}
+
+/* Floating hearts particle animation */
+@keyframes floatUpHeart {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(0.5) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-65px) scale(1.15) rotate(12deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-135px) scale(0.85) rotate(-12deg);
+  }
+}
+
+.floating-particle {
+  position: absolute;
+  pointer-events: none;
+  animation: floatUpHeart 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  z-index: 40;
+}
+
+/* Payline SVG beam animation */
+.payline-path {
+  stroke-dasharray: 14 8;
+  animation: dashFlow 0.7s linear infinite;
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+/* 💞 Love Meter & Free Spins (Love Frenzy) */
+@keyframes meterPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+.love-meter-almost-full #loveMeterFill {
+  animation: meterPulse 0.8s ease-in-out infinite;
+}
+
+@keyframes frenzyGlow {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(255, 107, 147, 0.9), 0 0 26px 8px rgba(255, 107, 147, 0.5); }
+  50% { box-shadow: 0 0 0 3px rgba(255, 107, 147, 0.9), 0 0 42px 16px rgba(255, 107, 147, 0.8); }
+}
+
+.reel-window.love-frenzy-active {
+  animation: frenzyGlow 1.1s ease-in-out infinite;
+}
+
+/* Symbol artwork scales to fit its cell (5-reel layout) */
+.symbol-svg {
+  width: 82%;
+  height: auto;
+  max-height: 94%;
+}
+
+/* 💎 Progressive Jackpot gem pulse */
+@keyframes jackpotPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18) rotate(-6deg); }
+}
+.jackpot-pulse {
+  display: inline-block;
+  animation: jackpotPulse 1.6s ease-in-out infinite;
+}
+
+/* 🍬 Treat Pick bonus round treat buttons */
+.treat-btn {
+  aspect-ratio: 1;
+  border-radius: 18px;
+  border: 3px solid var(--mocha-dark);
+  background: linear-gradient(180deg, #FFFDF9 0%, #FFE4EC 100%);
+  box-shadow: 0 4px 0 var(--mocha-dark);
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.treat-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 0 var(--mocha-dark);
+}
+.treat-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--mocha-dark);
+}
+.treat-btn.revealed {
+  background: linear-gradient(180deg, #FFF3D6 0%, #FFD166 100%);
+  animation: winPulse 0.7s ease-in-out infinite alternate;
+}
+
+/* Paytable modal pop-in (referenced by animate-[scaleIn_0.2s_ease-out]) */
+@keyframes scaleIn {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* Custom Scrollbar for Modal */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFE4EC;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #FF85A2;
+  border-radius: 8px;
+  border: 2px solid #5C3A21;
+}

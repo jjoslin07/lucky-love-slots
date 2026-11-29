@@ -5,7 +5,9 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Web Audio API](https://img.shields.io/badge/Web_Audio_API-FF6B93?style=for-the-badge)
 
-**Bubu & Dudu Lucky Love Slots** is a cozy, kawaii-themed 5x3 slot machine web game built entirely with vanilla JavaScript, HTML5, and CSS3. Designed as a zero-dependency, single-file application, it features 9 hand-crafted slot symbols across **10 paylines**, a **progressive MEGA LOVE Jackpot**, a scatter-triggered **Treat Pick bonus round** that awards free spins, a persistent **Love Meter** progression system with Love Frenzy free spins, a procedural Web Audio API sound synthesizer, and an interactive mascot stage where Bubu and Dudu dynamically react to every spin, win, and head pat!
+**Bubu & Dudu Lucky Love Slots** is a cozy, kawaii-themed 5x3 slot machine web game built entirely with vanilla JavaScript, HTML5, and CSS3. It's a zero-dependency project (no build tools, no `npm`) organized into small, focused files — see the [project layout](#-architecture--tech-stack) below. The game features 9 hand-crafted slot symbols across **10 paylines**, a **progressive MEGA LOVE Jackpot**, a scatter-triggered **Treat Pick bonus round** that awards free spins, a persistent **Love Meter** progression system with Love Frenzy free spins, a procedural Web Audio API sound synthesizer, and an interactive mascot stage where Bubu and Dudu dynamically react to every spin, win, and head pat.
+
+![Bubu & Dudu Lucky Love Slots — gameplay screenshot](screenshots/gameplay.png)
 
 ---
 
@@ -76,14 +78,14 @@ Symbol weights and bonus values live in `GAME_CONFIG` and were tuned, then verif
 
 ## 🚀 Getting Started
 
-Because the entire game is self-contained inside a single HTML file, no build tools or package managers (`npm`, `webpack`, etc.) are required.
+The project has zero dependencies and needs no build tools or package managers (`npm`, `webpack`, etc.).
 
 ### Option 1: Direct Browser Launch
 1. Clone the repository:
    ```bash
    git clone https://github.com/jjoslin07/lucky-love-slots.git
    ```
-2. Navigate into the project folder and double-click `bubu_dudu_lucky_love_slots.html` to open it in any modern web browser.
+2. Navigate into the project folder and double-click `bubu_dudu_lucky_love_slots.html` to open it in any modern web browser (keep the `css/` and `js/` folders next to it — they're loaded via plain relative paths, so no server is required).
 
 ### Option 2: Local Development Server
 If you use VS Code, you can launch the game with the **Live Server** extension or run a quick Python server:
@@ -107,6 +109,30 @@ Then open `http://localhost:8000` in your browser.
 ---
 
 ## 🛠️ Architecture & Tech Stack
+
+### Project Layout
+
+```
+lucky-love-slots/
+├── bubu_dudu_lucky_love_slots.html   # Markup + asset wiring (no inline logic)
+├── css/
+│   └── style.css                     # Custom styles, keyframes & mascot animations
+├── js/
+│   ├── svg-art.js                    # SVG artwork registry (all slot symbol vector art)
+│   ├── mascot-renderer.js            # Mascot stage renderer (dynamic Bubu & Dudu poses)
+│   ├── game-config.js                # GAME_CONFIG: weights, payouts, paylines, bonus rules
+│   ├── audio-synthesizer.js          # Web Audio API sound synthesizer
+│   ├── weighted-rng.js               # Weighted RNG (5x3 grid generation)
+│   ├── payline-evaluator.js          # Left-to-right evaluator (wilds, jackpot, scatter)
+│   └── slot-game.js                  # Main controller & UI manager + bootstrap
+├── screenshots/
+│   └── gameplay.png                  # Screenshot used in this README
+└── README.md
+```
+
+The scripts are plain classic `<script>` tags loaded in dependency order (no ES modules), so the game works both from a local web server and by double-clicking the HTML file directly.
+
+### Tech Stack
 
 * **HTML5 & CSS3:** Custom keyframe animations, 3D tactile kawaii button styling, and responsive mobile/desktop scaling.
 * **Tailwind CSS (CDN):** Utility-first layout and responsive grid alignment.
