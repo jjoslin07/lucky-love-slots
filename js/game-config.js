@@ -9,7 +9,8 @@
 const GAME_CONFIG = {
   startingBalance: 500,
   freeTreatTopUp: 250,
-  betOptions: [10, 25, 50, 100],
+  freeTreatMaxPerSession: 10, // max + Free Treats clicks per browser session (sessionStorage)
+  betOptions: [10, 25, 50, 100, 500],
   defaultBetIndex: 0,
 
   // 💎 Progressive Mega Love Jackpot (paid on 5x Hug on any payline)

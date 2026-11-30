@@ -40,6 +40,15 @@ class BubuDuduSlotGame {
     this.bonusPicked = [];
     this.bonusPicksLeft = 0;
 
+    // 🧋 Free Treats session limit (resets when the browser tab/session closes)
+    const savedTreatsUsed = parseInt(sessionStorage.getItem('bubuDuduTreatsUsed'), 10);
+    this.treatsUsed = Number.isFinite(savedTreatsUsed) && savedTreatsUsed >= 0
+      ? Math.min(GAME_CONFIG.freeTreatMaxPerSession, savedTreatsUsed)
+      : 0;
+
+    // 💔 Game Over state (out of coins AND out of free treats)
+    this.gameOver = false;
+
     this.betIndex = GAME_CONFIG.defaultBetIndex;
     this.lastWin = 0;
     this.isSpinning = false;
@@ -63,6 +72,7 @@ class BubuDuduSlotGame {
     this.renderMascot('idle', 'Cozy Time 💕', 'Tap SPIN or press Spacebar for sweet treats with Bubu & Dudu!');
     this.renderInitialReels();
     this.updateStatsUI();
+    this.updateFreeTreatsUI();
     this.updateLoveMeterUI();
     this.bindEvents();
   }
@@ -104,6 +114,11 @@ class BubuDuduSlotGame {
     this.paylineDiagrams = document.getElementById('paylineDiagrams');
 
     this.btnFreeTreats = document.getElementById('btnFreeTreats');
+    this.treatsLeftLabel = document.getElementById('treatsLeftLabel');
+
+    // 💔 Game Over overlay & Play Again button
+    this.gameOverOverlay = document.getElementById('gameOverOverlay');
+    this.btnPlayAgain = document.getElementById('btnPlayAgain');
     this.btnTurbo = document.getElementById('btnTurbo');
     this.turboLabel = document.getElementById('turboLabel');
     this.btnSound = document.getElementById('btnSound');
@@ -226,8 +241,8 @@ class BubuDuduSlotGame {
       }
     });
 
-    // Pulse "+ Free Treats" button if low on coins
-    if (this.balance < this.currentBet) {
+    // Pulse "+ Free Treats" button if low on coins (only while treats remain)
+    if (this.balance < this.currentBet && this.treatsRemaining() > 0) {
       this.btnFreeTreats.classList.add('animate-bounce');
     } else {
       this.btnFreeTreats.classList.remove('animate-bounce');
@@ -235,19 +250,25 @@ class BubuDuduSlotGame {
   }
 
   async spin() {
-    if (this.isSpinning || this.bonusRoundActive) return;
+    if (this.isSpinning || this.bonusRoundActive || this.gameOver) return;
 
     const consumingFree = this.freeSpinsRemaining > 0;
 
     // Check if player has enough Love Coins (free spins never need a bet!)
     if (!consumingFree && this.balance < this.currentBet) {
+      const treatsLeft = this.treatsRemaining();
+      if (treatsLeft <= 0) {
+        // Out of coins AND out of free treats → GAME OVER
+        this.triggerGameOver();
+        return;
+      }
       this.audio.playBoop();
       this.renderMascot(
         'miss',
         'Out of Treats! 🧋',
-        'Oops! Not enough Love Coins for this bet. Click "+ Free Treats" above or lower your bet!'
+        `Oops! Not enough Love Coins for this bet. ${treatsLeft} free treat${treatsLeft === 1 ? '' : 's'} left — tap "+ Free Treats" above or lower your bet!`
       );
-      this.winTickerText.textContent = '💡 Tap "+ Free Treats" at the top for +250 free Love Coins!';
+      this.winTickerText.textContent = `💡 Tap "+ Free Treats" at the top for +${GAME_CONFIG.freeTreatTopUp} free Love Coins (${treatsLeft} left this session)!`;
       if (this.autoSpinActive) this.toggleAutoSpin(false);
       return;
     }
@@ -712,6 +733,64 @@ class BubuDuduSlotGame {
     this.betPills.forEach(p => (p.disabled = disabled));
   }
 
+  // 🧋 Free Treats session limit helpers
+  treatsRemaining() {
+    return Math.max(0, GAME_CONFIG.freeTreatMaxPerSession - this.treatsUsed);
+  }
+
+  updateFreeTreatsUI() {
+    const left = this.treatsRemaining();
+    if (left > 0) {
+      this.btnFreeTreats.disabled = false;
+      this.btnFreeTreats.classList.remove('opacity-50', 'grayscale');
+      this.treatsLeftLabel.textContent = `· ${left} left`;
+    } else {
+      this.btnFreeTreats.disabled = true;
+      this.btnFreeTreats.classList.add('opacity-50', 'grayscale');
+      this.treatsLeftLabel.textContent = '· none left';
+    }
+  }
+
+  // 💔 Game Over: out of Love Coins AND no free treats remain in this session
+  triggerGameOver() {
+    if (this.gameOver) return;
+    this.gameOver = true;
+    this.toggleAutoSpin(false);
+    this.setControlsDisabled(true);
+    this.audio.playBoop();
+    this.renderMascot(
+      'miss',
+      'GAME OVER 💔',
+      "You're out of Love Coins AND the treat jar is empty... Bubu & Dudu are heartbroken! 🥺💕"
+    );
+    this.winTickerText.textContent = '💔 GAME OVER — no coins left and no free treats remain. Tap PLAY AGAIN to start a fresh run!';
+    this.gameOverOverlay.classList.remove('hidden');
+    this.gameOverOverlay.classList.add('flex');
+  }
+
+  // 💖 Play Again: fresh balance + full treat jar for a new run
+  startNewRun() {
+    this.treatsUsed = 0;
+    sessionStorage.setItem('bubuDuduTreatsUsed', '0');
+    this.balance = GAME_CONFIG.startingBalance;
+    this.loveMeter = 0;
+    localStorage.setItem('bubuDuduLove', '0');
+    this.freeSpinsRemaining = 0;
+    this.wasFreeSpin = false;
+    this.gameOver = false;
+    this.updateFreeTreatsUI();
+    this.updateStatsUI();
+    this.updateLoveMeterUI();
+    this.setControlsDisabled(false);
+    this.gameOverOverlay.classList.add('hidden');
+    this.gameOverOverlay.classList.remove('flex');
+    this.renderMascot(
+      'idle',
+      'Fresh Start! 🌸',
+      `A brand new run with ${GAME_CONFIG.startingBalance} Love Coins and a full treat jar. Good luck! 💖`
+    );
+  }
+
   toggleAutoSpin(forceState = null) {
     this.autoSpinActive = forceState !== null ? forceState : !this.autoSpinActive;
     if (this.autoSpinTimer) {
@@ -774,18 +853,44 @@ class BubuDuduSlotGame {
       });
     });
 
-    // Free Treats Top-Up Button
+    // 🧋 Free Treats Top-Up Button (limited per browser session)
     this.btnFreeTreats.addEventListener('click', () => {
+      if (this.gameOver) return;
+      const left = this.treatsRemaining();
+      if (left <= 0) {
+        // Jar is empty: game over only if the player is actually stuck
+        if (this.balance < this.currentBet && this.freeSpinsRemaining === 0) {
+          this.triggerGameOver();
+        } else {
+          this.audio.playBoop();
+          this.renderMascot(
+            'miss',
+            'No Treats Left 🧋',
+            'The treat jar is empty for this session! Make your Love Coins count!'
+          );
+          this.winTickerText.textContent = '🚫 No free treats left this session — spend wisely!';
+        }
+        return;
+      }
+      this.treatsUsed++;
+      sessionStorage.setItem('bubuDuduTreatsUsed', String(this.treatsUsed));
       this.audio.playCoinTopUp();
       this.balance += GAME_CONFIG.freeTreatTopUp;
+      this.updateFreeTreatsUI();
       this.updateStatsUI();
       this.spawnCelebrationParticles(10);
       this.renderMascot(
         'refill',
-        'Treat Refill! 🧋',
-        `Yum!! Bubu & Dudu shared +${GAME_CONFIG.freeTreatTopUp} free Love Coins with you! 💖`
+        left === 1 ? 'Last Treat! 🧋' : 'Treat Refill! 🧋',
+        `Yum!! Bubu & Dudu shared +${GAME_CONFIG.freeTreatTopUp} free Love Coins with you! ${left - 1 > 0 ? `${left - 1} treat${left - 1 === 1 ? '' : 's'} left this session.` : 'That was the last one... 💔'}`
       );
       this.winTickerText.textContent = `🧋 +${GAME_CONFIG.freeTreatTopUp} Free Love Coins added to your balance!`;
+    });
+
+    // 💔 Game Over → Play Again (fresh run: new balance + full treat jar)
+    this.btnPlayAgain.addEventListener('click', () => {
+      this.audio.playCoinTopUp();
+      this.startNewRun();
     });
 
     // Interactive Mascot Stage Click (Pet Bubu & Dudu)

@@ -26,7 +26,7 @@
 * **⚡ Quality-of-Life Controls:**
   * **Auto-Spin & Turbo Mode:** Toggle continuous spins or speed up reel animations.
   * **Persistent Economy:** Automatically saves your *Love Coins* balance to `localStorage`.
-  * **Free Treats Top-Up:** Never get stuck at zero—click the **+ Free Treats** button anytime for an instant `+250` Love Coins boost.
+  * **Free Treats Top-Up (Limited):** The **+ Free Treats** button grants an instant `+250` Love Coins boost, but is limited to **10 uses per browser session** (the jar counter resets when the tab closes). Run out of coins with an empty treat jar and it's **GAME OVER 💔** — tap PLAY AGAIN for a fresh run.
 
 ---
 
@@ -100,7 +100,7 @@ Then open `http://localhost:8000` in your browser.
 ## 🎮 Controls & Shortcuts
 
 * **Spin Reels:** Click the **SPIN!** button or press the `Spacebar` key.
-* **Adjust Bet:** Use the `-` / `+` buttons or click the quick-bet pills (`10`, `25`, `50`, `100`).
+* **Adjust Bet:** Use the `-` / `+` buttons or click the quick-bet pills (`10`, `25`, `50`, `100`, `500`).
 * **Preview Paylines:** Hover over or click the numbered badges (`1`–`10`) on either side of the slot cabinet.
 * **Pet Bubu & Dudu:** Click the mascot stage above the reels while idle to trigger a cute animation and floating heart particles.
 * **Toggle Fast Spin:** Click the **⚡ Normal / Turbo ON** button in the top bar.
